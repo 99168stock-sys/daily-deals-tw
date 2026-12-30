@@ -239,6 +239,9 @@
   footer{margin-top:28px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:4px}
   footer p{margin:0}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e65100">
+<link rel="icon" href="icon-192.png">
 </head>
 <body>
 
@@ -3315,5 +3318,6 @@ updatePriceLinks();
 
 render();
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
 </html>
