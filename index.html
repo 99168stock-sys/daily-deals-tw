@@ -5,61 +5,62 @@
 根因防堵：按鈕沒反應多半是狀態沒同步、必填未提示、非同步重複點擊或篩選條件互相藏卡；本頁集中用 state 與 matchesWith() 管理篩選，地區／分類／興趣數字一律用 countPreview() 依目前其他篩選即時重算（禁止寫死全站總數，否則切地區數字不變），清除篩選同步所有按鈕，GPS／複製／一鍵比價防連點，必填欄位會提示並聚焦。
 第一性原理：先刪假需求再加功能；興趣快篩只記這次開啟，不假裝跨裝置同步；價格未載明就明說未載明，不編造；缺來源連結的舊卡已下架。
 區塊清單：起始行｜行數｜區塊名稱
-78｜61｜CSS段01：色彩變數與基礎版面
-139｜65｜CSS段02：篩選列、分類與影片頁籤
-204｜64｜CSS段03：情報卡片與標籤
-268｜42｜CSS段04：定位區與卡片操作按鈕
-310｜50｜CSS段05：小叮噹風格（天空藍、白、紅項圈、黃鈴鐺，圓潤膠囊）
-360｜73｜CSS段06：興趣快篩、到期倒數、省多少、導航與按鈕回饋
-433｜42｜HTML段01：頁首、每日統計、今日最殺與抽籤
-475｜40｜HTML段02：找最便宜比價專區
-515｜34｜HTML段03：定位、附近3公里、排序與半徑
-549｜47｜HTML段04：地區、分類、興趣快篩、排序與搜尋
-596｜8｜HTML段05：情報卡片列表
-604｜210｜HTML段06：頁尾、分類定義與資料入口
-814｜175｜資料段01：既有情報分段（每段300行以下，方便維護）
-989｜171｜資料段02：既有情報分段（每段300行以下，方便維護）
-1160｜172｜資料段03：既有情報分段（每段300行以下，方便維護）
-1332｜113｜資料段04：既有情報分段（每段300行以下，方便維護）
-1445｜174｜資料段05：既有情報分段（每段300行以下，方便維護）
-1619｜144｜資料段06：既有情報分段（每段300行以下，方便維護）
-1763｜107｜資料段07：既有情報分段（每段300行以下，方便維護）
-1870｜121｜資料段08：既有情報分段（每段300行以下，方便維護）
-1991｜56｜資料段09：既有情報分段（每段300行以下，方便維護）
-2047｜175｜資料段10：既有情報分段（每段300行以下，方便維護）
-2222｜169｜資料段11：既有情報分段（每段300行以下，方便維護）
-2391｜153｜資料段12：既有情報分段（每段300行以下，方便維護）
-2544｜26｜資料段：2026-12-30 全台大掃描新增・台北（25則）
-2570｜39｜資料段：2026-12-30 全台大掃描新增・新北（38則）
-2609｜31｜資料段：2026-12-30 全台大掃描新增・台中（30則）
-2640｜27｜資料段：2026-12-30 全台大掃描新增・台南（26則）
-2667｜32｜資料段：2026-12-30 全台大掃描新增・桃園（31則）
-2699｜26｜資料段：2026-12-30 全台大掃描新增・新竹（25則）
-2725｜15｜資料段：2026-12-30 全台大掃描新增・基隆（14則）
-2740｜15｜資料段：2026-12-30 全台大掃描新增・苗栗（14則）
-2755｜16｜資料段：2026-12-30 全台大掃描新增・彰化（15則）
-2771｜17｜資料段：2026-12-30 全台大掃描新增・南投（16則）
-2788｜16｜資料段：2026-12-30 全台大掃描新增・雲林（15則）
-2804｜17｜資料段：2026-12-30 全台大掃描新增・嘉義（16則）
-2821｜14｜資料段：2026-12-30 全台大掃描新增・屏東（13則）
-2835｜13｜資料段：2026-12-30 全台大掃描新增・宜蘭（12則）
-2848｜15｜資料段：2026-12-30 全台大掃描新增・花蓮（14則）
-2863｜16｜資料段：2026-12-30 全台大掃描新增・台東（15則）
-2879｜10｜資料段：2026-12-30 全台大掃描新增・澎湖（9則）
-2889｜10｜資料段：2026-12-30 全台大掃描新增・金門（9則）
-2899｜37｜資料段：2026-12-30 全台大掃描新增・馬祖（10則）
-2936｜28｜資料段：2026-12-31 補登新增（情報15則＋爆笑新片6支＋最夯新片4支）
-2964｜135｜JS段01：日期、去重、縣市歸屬與資料完整度防呆（影片三榜自動重排）
-3099｜212｜JS段02：每日統計、收合、今日最殺抽籤與收藏提醒
-3311｜127｜JS段03：全域狀態、地區下拉、分類與興趣快篩
-3438｜30｜JS段04：搜尋輸入與影片排行榜頁籤
-3468｜116｜JS段05：卡片標籤、省多少、導航與卡片HTML
-3584｜156｜JS段06：篩選、排序、結果列、載入更多與空狀態
-3740｜97｜JS段07：複製、收藏、回報失效、清除篩選等卡片操作
-3837｜251｜JS段08：位置、GPS、附近3公里、半徑與地名輸入
-4088｜94｜JS段09：找最便宜、五平台比價與照片預覽
-超標預警：目前最大區塊 251 行（JS段08：位置、GPS、附近3公里、半徑與地名輸入），無區塊超過300行；若新增後任一段接近280行，先拆新區塊再加功能。
-維護方法：改資料找資料段，改外觀找CSS段，改按鈕行為找JS段；改完逐一實測分類、地區（高雄／台南／全台灣／全台通用／國外／全部逐一切換，確認分類數字跟著變、且選中地區數字＝選中分類數字＝結果列共幾則）、排序、搜尋（數字跟著搜尋變）、收合（今日最殺與情報列表預設打開、上下都有收合鈕，下方收合後捲回標題列；列表收合中按篩選或看這張卡會自動展開）、影片頁籤、複製、收藏與複製收藏清單、抽籤、今日最殺看這張卡、GPS、附近3公里、興趣標籤、導航與找最便宜。資料防呆：日期異常或缺欄位的卡會自動隱藏並在主控台警告，不會整頁崩潰；頁面跨午夜會自動重新載入。
+79｜61｜CSS段01：色彩變數與基礎版面
+140｜65｜CSS段02：篩選列、分類與影片頁籤
+205｜64｜CSS段03：情報卡片與標籤
+269｜42｜CSS段04：定位區與卡片操作按鈕
+311｜50｜CSS段05：小叮噹風格（天空藍、白、紅項圈、黃鈴鐺，圓潤膠囊）
+361｜94｜CSS段06：興趣快篩、到期倒數、省多少、導航與按鈕回饋
+455｜42｜HTML段01：頁首、每日統計、今日最殺與抽籤
+497｜40｜HTML段02：找最便宜比價專區
+537｜34｜HTML段03：定位、附近3公里、排序與半徑
+571｜47｜HTML段04：地區、分類、興趣快篩、排序與搜尋
+618｜8｜HTML段05：情報卡片列表
+626｜211｜HTML段06：頁尾、分類定義與資料入口
+837｜175｜資料段01：既有情報分段（每段300行以下，方便維護）
+1012｜171｜資料段02：既有情報分段（每段300行以下，方便維護）
+1183｜172｜資料段03：既有情報分段（每段300行以下，方便維護）
+1355｜113｜資料段04：既有情報分段（每段300行以下，方便維護）
+1468｜174｜資料段05：既有情報分段（每段300行以下，方便維護）
+1642｜144｜資料段06：既有情報分段（每段300行以下，方便維護）
+1786｜107｜資料段07：既有情報分段（每段300行以下，方便維護）
+1893｜121｜資料段08：既有情報分段（每段300行以下，方便維護）
+2014｜56｜資料段09：既有情報分段（每段300行以下，方便維護）
+2070｜175｜資料段10：既有情報分段（每段300行以下，方便維護）
+2245｜169｜資料段11：既有情報分段（每段300行以下，方便維護）
+2414｜153｜資料段12：既有情報分段（每段300行以下，方便維護）
+2567｜26｜資料段：2026-12-30 全台大掃描新增・台北（25則）
+2593｜39｜資料段：2026-12-30 全台大掃描新增・新北（38則）
+2632｜31｜資料段：2026-12-30 全台大掃描新增・台中（30則）
+2663｜27｜資料段：2026-12-30 全台大掃描新增・台南（26則）
+2690｜32｜資料段：2026-12-30 全台大掃描新增・桃園（31則）
+2722｜26｜資料段：2026-12-30 全台大掃描新增・新竹（25則）
+2748｜15｜資料段：2026-12-30 全台大掃描新增・基隆（14則）
+2763｜15｜資料段：2026-12-30 全台大掃描新增・苗栗（14則）
+2778｜16｜資料段：2026-12-30 全台大掃描新增・彰化（15則）
+2794｜17｜資料段：2026-12-30 全台大掃描新增・南投（16則）
+2811｜16｜資料段：2026-12-30 全台大掃描新增・雲林（15則）
+2827｜17｜資料段：2026-12-30 全台大掃描新增・嘉義（16則）
+2844｜14｜資料段：2026-12-30 全台大掃描新增・屏東（13則）
+2858｜13｜資料段：2026-12-30 全台大掃描新增・宜蘭（12則）
+2871｜15｜資料段：2026-12-30 全台大掃描新增・花蓮（14則）
+2886｜16｜資料段：2026-12-30 全台大掃描新增・台東（15則）
+2902｜10｜資料段：2026-12-30 全台大掃描新增・澎湖（9則）
+2912｜10｜資料段：2026-12-30 全台大掃描新增・金門（9則）
+2922｜11｜資料段：2026-12-30 全台大掃描新增・馬祖（10則）
+2933｜26｜資料段：2026-12-31 每日更新新增（25則）
+2959｜28｜資料段：2026-12-31 補登新增（情報15則＋爆笑新片6支＋最夯新片4支）
+2987｜135｜JS段01：日期、去重、縣市歸屬與資料完整度防呆（影片三榜自動重排）
+3122｜261｜JS段02：每日統計、收合、今日最殺抽籤與收藏提醒
+3383｜127｜JS段03：全域狀態、地區下拉、分類與興趣快篩
+3510｜30｜JS段04：搜尋輸入與影片排行榜頁籤
+3540｜124｜JS段05：卡片標籤、省多少、導航與卡片HTML
+3664｜163｜JS段06：篩選、排序、結果列、載入更多與空狀態
+3827｜99｜JS段07：複製、收藏、回報失效、清除篩選等卡片操作
+3926｜251｜JS段08：位置、GPS、附近3公里、半徑與地名輸入
+4177｜94｜JS段09：找最便宜、五平台比價與照片預覽
+超標預警：目前最大區塊 261 行（JS段02：每日統計、收合、今日最殺抽籤與收藏提醒），無區塊超過300行；若新增後任一段接近280行，先拆新區塊再加功能。
+維護方法：改資料找資料段，改外觀找CSS段，改按鈕行為找JS段；改完逐一實測分類、地區（高雄／台南／全台灣／全台通用／國外／全部逐一切換，確認分類數字跟著變、且選中地區數字＝選中分類數字＝結果列共幾則）、排序、搜尋（數字跟著搜尋變）、收合（今日最殺與情報列表整區預設打開、上下都有收合鈕，下方收合後捲回標題列，列表收合中按篩選或看這張卡會自動展開；逐卡收合：每張情報卡與今日最殺每則底部都有「看完了，收合這張」，只收那張變一行標題、下一張接上來，點一行標題展開，收藏／排序／載入更多後收合狀態保留，換分類／地區／搜尋全部重新展開，收藏與篩選數字不受影響）、影片頁籤、複製、收藏與複製收藏清單、抽籤、今日最殺看這張卡、GPS、附近3公里、興趣標籤、導航與找最便宜。資料防呆：日期異常或缺欄位的卡會自動隱藏並在主控台警告，不會整頁崩潰；頁面跨午夜會自動重新載入。
 驗收標準：每個按鈕點了要有明顯反應（pressed狀態、結果列筆數、狀態文字、捲到結果或開啟正確連結）；必填未填要有提示；連點不應重複開窗或狀態錯亂。
 -->
 <html lang="zh-Hant">
@@ -384,6 +385,29 @@
   /* 區塊下方「看完了，收合」鈕：看完不用滑回上方找收合 */
   .collapse-foot{display:flex;justify-content:center;margin-top:14px}
   .collapse-foot .collapse-btn{min-height:52px;padding:10px 28px;font-size:1rem;background:var(--card)}
+  /* 逐卡收合：看完一張收一張，縮成一行標題，下一張直接接上來不用滑 */
+  .card,.best-card{scroll-margin-top:12px}
+  .card-collapse-btn{width:100%;min-height:48px;background:transparent}
+  .card.collapsed-card,.best-card.collapsed-card{padding:8px 10px;content-visibility:visible;contain-intrinsic-size:auto 64px}
+  .collapsed-row{
+    display:flex;align-items:center;gap:8px;width:100%;min-height:48px;appearance:none;border:none;
+    background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:2px 4px;
+  }
+  .collapsed-row .done-mark{flex:0 0 auto;font-size:.8rem;font-weight:900;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .collapsed-row .collapsed-title{flex:1 1 40%;min-width:0;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .collapsed-row .collapsed-price{flex:0 0 auto;min-width:0;max-width:34%;font-weight:900;color:var(--coral);font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .collapsed-row .collapsed-expiry{flex:0 0 auto;background:#e60012;color:#fff;font-size:.78rem;font-weight:900;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .collapsed-row .expand-hint{flex:0 0 auto;font-weight:900;color:var(--teal);border:1.5px solid var(--teal);border-radius:999px;padding:3px 12px;font-size:.88rem;white-space:nowrap}
+  /* 手機也留標題＋價格一行：標籤改精簡把寬度讓給標題（滑回去要認得出是哪個），價格截斷不藏 */
+  @media(max-width:480px){
+    .collapsed-row{gap:6px;padding:2px 2px}
+    .collapsed-row .done-mark{border:none;padding:0;font-size:1rem}
+    .collapsed-row .done-text{display:none}
+    .collapsed-row .collapsed-title{flex:1 1 auto}
+    .collapsed-row .collapsed-price{font-size:.88rem;max-width:26%}
+    .collapsed-row .collapsed-expiry{font-size:.72rem;padding:2px 6px}
+    .collapsed-row .expand-hint{border:none;padding:0;font-size:.88rem}
+  }
   .list-head{margin-top:16px;scroll-margin-top:12px}
   .list-head h2{font-size:1.2rem;font-weight:900}
   #todayBox{scroll-margin-top:12px}
@@ -616,6 +640,7 @@
     <details id="footerDetails">
       <summary>說明與資料來源（點開看）</summary>
       <div class="footer-body">
+    <p><b>逐卡收合</b>：每張情報卡底部都有「看完了，收合這張」（今日最殺每則也一樣），點了只收那一張、變成一行標題，下一張直接接上來，不用往回滑；點一行標題的「展開」可再打開。換分類、地區或搜尋時會全部重新展開，收藏與篩選數字不受影響。</p>
     <p><b>2026/12/30 全台大掃描補量</b>：本次新增 347 則（台北+25、新北+38、台中+30、台南+26、桃園+31、新竹+25、基隆+14、苗栗+14、彰化+15、南投+16、雲林+15、嘉義+16、屏東+13、宜蘭+12、花蓮+14、台東+15、澎湖+9、金門+9、馬祖+10），來源包含活動彙整、市集懶人包、縣市政府與觀光活動、百貨與餐廳報導、WalkerLand、食尚玩家、NOWnews、集時通等；每則都有價格、期間、地點與來源連結，縣市標籤依實際地點，不把在地活動標成全台通用。興趣快篩會記住這次開啟的選擇；附近3公里、到期倒數、省多少標籤與一鍵導航都在卡片與定位區可直接使用。</p>
     <p><b>情報每日更新</b>，本版查核日期：2026 年 12 月 31 日。每日掃描範圍：高雄、台灣各縣市與全世界熱門城市（日本、韓國、東南亞、港澳等）的吃喝玩樂特價、新開幕與社群爆棚餐廳／景點，以及社群最近最夯的好笑影片。2026/12/30 已針對其他縣市認真補掃一大批（台北、新北、基隆、桃園、新竹、苗栗、台中、彰化、南投、雲林、嘉義、台南、屏東、宜蘭、花蓮、台東、澎湖、金門、馬祖的社群爆棚餐廳／景點、餐飲住宿優惠與跨年／一月活動），各縣市筆數見地區下拉選單；離島與東部冬季活動本就較少，有新情報會再補。價格、期間與名額以店家及通路公告為準，出發或下單前請先確認；熱門跨年場次可能已額滿。</p>
     <p>地區下拉選單預設「高雄」，點開可選全台灣各縣市、全台灣、全台通用、國外與全部地區，地區、分類與興趣每個選項的數字都是依目前其他篩選（地區／分類／搜尋／興趣）即時重算的預覽則數，點下去看到的則數會和數字相同，選中項數字與結果列「共幾則」一致；選高雄只看高雄、選台南只看台南，不混其他地區，超商／網購那種全台都用得到的歸「全台通用」，「全台灣」則是各縣市加全台通用一次看完，該縣市目前沒有情報時會明說並提示可切全台灣看，「國外」為台灣以外國家城市；爆笑／最夯影片不分地區，選任何地區都看得到，GPS 距離與半徑也不會把它藏起來；標示「剩 N 天」的情報到期後會自動從篩選結果隱藏（切到「全部地區＋全部分類」時變灰沉底供回顧），點「看來源」可核對原始公告或報導。</p>
@@ -3177,6 +3202,49 @@ function bindCollapseFoot(footId, setOpen, headId) {
 }
 bindCollapseFoot("todayCollapseFoot", setTodayOpen, "todayBox");
 bindCollapseFoot("listCollapseFoot", setListOpen, "listHead");
+/* 逐卡收合：看完一張點它底部收合，只收那張變成一行標題，下一張直接接上來。
+   狀態只記這次開啟（同收藏）；key 分區分開（best 今日最殺／card 列表／draw 抽籤），
+   同一則在今日最殺收合不會連帶收合列表那張。換分類／地區／搜尋時在 render() 全部重新展開。 */
+var collapsedCards = {};
+function collapsedRowHtml(d, key) {
+  /* 收合後一行留標題＋價格，快到期再加到期標籤，滑回去就知道是哪個；點整行再展開 */
+  var expiry = "";
+  if (!isVideo(d) && !d.noExpire) {
+    if (d.expired) expiry = "已到期";
+    else if (d.daysLeft === 0) expiry = "今天到期";
+    else if (d.daysLeft <= 3) expiry = "剩 " + d.daysLeft + " 天";
+  }
+  return '<button type="button" class="collapsed-row" data-card-toggle="' + key + '" aria-expanded="false" aria-label="展開這則：' + esc(d.title) + '">' +
+    '<span class="done-mark">✓<span class="done-text"> 已看</span></span>' +
+    '<span class="collapsed-title">' + (favs[d._id] ? "★ " : "") + esc(d.title) + "</span>" +
+    '<span class="collapsed-price">' + esc(d.price) + "</span>" +
+    (expiry ? '<span class="collapsed-expiry">' + expiry + "</span>" : "") +
+    '<span class="expand-hint">展開 ▾</span></button>';
+}
+function toggleCardCollapse(btn) {
+  var key = btn.dataset.cardToggle;
+  var parts = key.split(":");
+  var ctx = parts[0], d = DEALS[+parts[1]];
+  if (!d) return;
+  var wrap = btn.closest(ctx === "best" ? ".best-card" : ".card");
+  if (!wrap) return;
+  var collapsing = !collapsedCards[key];
+  if (collapsing) collapsedCards[key] = 1; else delete collapsedCards[key];
+  var idx = wrap.dataset.idx ? +wrap.dataset.idx : null;
+  var tmp = document.createElement("div");
+  tmp.innerHTML = ctx === "best" ? bestCardHtml(d) : cardHtml(d, idx, ctx);
+  var fresh = tmp.firstElementChild;
+  wrap.replaceWith(fresh); /* 只換這一張，不重繪整批：捲動位置與其他卡狀態都不動 */
+  if (collapsing) {
+    var row = fresh.querySelector(".collapsed-row");
+    if (row) row.focus({ preventScroll: true });
+    /* 卡片比畫面高時收合後標題列會落在畫面外上方，捲到它讓下一張接在下面；已在畫面內就不動，下一張自己滑上來 */
+    if (fresh.getBoundingClientRect().top < 0) fresh.scrollIntoView({ behavior: smoothBehavior(), block: "start" });
+  } else {
+    var title = fresh.querySelector("h2, h3");
+    if (title) title.focus({ preventScroll: true });
+  }
+}
 /* 按了篩選／排序卻看不到列表（例如上方位置區的排序鈕）時，把結果列捲進畫面，讓人立刻看到筆數與新順序 */
 function revealResults() {
   if (document.getElementById("listBody").hidden) setListOpen(true); /* 列表收合中又按了篩選／看這張卡，先自動展開才看得到結果 */
@@ -3215,6 +3283,17 @@ function bestTagText(d) {
   else if (d.daysLeft > 0) parts.push("剩 " + d.daysLeft + " 天");
   return parts.join("・") || "今日推薦";
 }
+function bestCardHtml(d) {
+  var key = "best:" + d._id;
+  if (collapsedCards[key]) return '<div class="best-card collapsed-card">' + collapsedRowHtml(d, key) + "</div>";
+  return '<div class="best-card"><span class="best-tag">' + esc(bestTagText(d)) + "</span>" +
+    '<h3 tabindex="-1">' + esc(d.title) + '</h3><div class="best-price">' + esc(d.price) + (d.unit ? " " + esc(d.unit) : "") + "</div>" +
+    '<div class="best-meta">' + esc(d.area) + "・" + esc(d.period) + "</div>" +
+    '<div class="actions"><button type="button" class="btn primary" data-jump="' + d._id + '">看這張卡</button>' +
+    (d.url ? '<a class="btn" href="' + esc(d.url) + '" target="_blank" rel="noopener">看來源・' + esc(d.src) + "</a>" : "") +
+    "</div>" +
+    '<button type="button" class="collapse-btn card-collapse-btn" data-card-toggle="' + key + '" aria-expanded="true">看完了，收合這則 ▴</button></div>';
+}
 function renderTodayBest() {
   var box = document.getElementById("todayBest");
   if (!box) return;
@@ -3233,14 +3312,8 @@ function renderTodayBest() {
   }).slice(0, 4);
   document.getElementById("todayBestNote").textContent =
     "今日到期優先＋折扣最深，依目前地區「" + regionDisplayName(state.region) + "」即時排（切換地區會跟著換）。";
-  box.innerHTML = pool.length ? pool.map(function (d) {
-    return '<div class="best-card"><span class="best-tag">' + esc(bestTagText(d)) + "</span>" +
-      "<h3>" + esc(d.title) + '</h3><div class="best-price">' + esc(d.price) + (d.unit ? " " + esc(d.unit) : "") + "</div>" +
-      '<div class="best-meta">' + esc(d.area) + "・" + esc(d.period) + "</div>" +
-      '<div class="actions"><button type="button" class="btn primary" data-jump="' + d._id + '">看這張卡</button>' +
-      (d.url ? '<a class="btn" href="' + esc(d.url) + '" target="_blank" rel="noopener">看來源・' + esc(d.src) + "</a>" : "") +
-      "</div></div>";
-  }).join("") : '<p class="tb-sub">目前地區「' + esc(regionDisplayName(state.region)) + '」今天沒有到期或明顯折扣的情報，換個地區看看，或用下方抽籤。</p>';
+  box.innerHTML = pool.length ? pool.map(bestCardHtml).join("")
+    : '<p class="tb-sub">目前地區「' + esc(regionDisplayName(state.region)) + '」今天沒有到期或明顯折扣的情報，換個地區看看，或用下方抽籤。</p>';
 }
 var lastDrawId = null, lastDrawMode = "eat";
 function drawPool(mode) {
@@ -3279,7 +3352,8 @@ function drawDeal(mode) {
   var candidates = pool.length > 1 ? pool.filter(function (d) { return d._id !== lastDrawId; }) : pool;
   var pick = candidates[Math.floor(Math.random() * candidates.length)];
   lastDrawId = pick._id;
-  result.innerHTML = cardHtml(pick, null);
+  delete collapsedCards["draw:" + pick._id]; /* 新抽到的卡一律打開 */
+  result.innerHTML = cardHtml(pick, null, "draw");
   document.getElementById("drawAgainBtn").hidden = false;
   status.textContent = "從" + got.basis + "共 " + pool.length + " 則裡抽到這一則" +
     (state.loc && pick.dist != null ? "（距你" + fmtDist(pick.dist) + "）" : "") +
@@ -3537,9 +3611,15 @@ function navButton(d) {
   var query = (d.county || "") + " " + d.place + " " + d.title;
   return '<a class="btn navBtn" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query) + '" target="_blank" rel="noopener">一鍵導航 ↗</a>';
 }
-function cardHtml(d, idx) {
+function cardHtml(d, idx, ctx) {
   var displayCat = d.cat;
-  var h = '<article class="card' + (d.expired ? " expired" : "") + (d.urgent ? " urgent" : "") + '" data-cat="' + displayCat + '">';
+  var key = (ctx || "card") + ":" + d._id;
+  var idxAttr = idx != null ? ' data-idx="' + idx + '"' : "";
+  if (collapsedCards[key]) {
+    return '<article class="card collapsed-card' + (d.expired ? " expired" : "") + (d.urgent ? " urgent" : "") +
+      '" data-cat="' + displayCat + '"' + idxAttr + ">" + collapsedRowHtml(d, key) + "</article>";
+  }
+  var h = '<article class="card' + (d.expired ? " expired" : "") + (d.urgent ? " urgent" : "") + '" data-cat="' + displayCat + '"' + idxAttr + ">";
   h += '<div class="tags">' + rankBadge(d) + '<span class="tag cat">' + (CAT_LABEL[displayCat] || "情報") + '</span>' +
        '<span class="tag region' + (d.region === "world" ? " world" : "") + '">' + esc(d.regionLabel) + "</span>" +
        '<span class="tag">' + esc(d.area) + "</span>" + distTag(d) + countdownTag(d) + saveTag(d) +
@@ -3548,7 +3628,7 @@ function cardHtml(d, idx) {
              ? '<span class="tag heatTag">熱度第 ' + (idx + 1) + " 名・" + d.heatScore.toLocaleString("zh-TW") + "（讚＋留言）</span>"
              : '<span class="tag heatTag none">熱度第 ' + (idx + 1) + " 名・無讚數資料（排後面）</span>")
          : "") + "</div>";
-  h += "<h2>" + esc(d.title) + "</h2>";
+  h += '<h2 tabindex="-1">' + esc(d.title) + "</h2>";
   h += '<div class="price">' + esc(d.price) +
        (d.unit ? ' <span class="unit">' + esc(d.unit) + "</span>" : "") +
        (d.was ? '<span class="was">' + esc(d.was) + "</span>" : "") + "</div>";
@@ -3579,11 +3659,13 @@ function cardHtml(d, idx) {
   h += '<button type="button" class="btn fav" data-fav="' + d._id + '" aria-pressed="' + (favs[d._id] ? "true" : "false") + '">' + (favs[d._id] ? "★ 已收藏" : "☆ 收藏") + "</button>";
   h += '<button type="button" class="btn" data-copyinfo="' + d._id + '">複製這則情報</button>';
   h += '<button type="button" class="btn" data-report="' + d._id + '">回報失效</button>';
-  h += "</div></article>";
+  h += "</div>";
+  h += '<button type="button" class="collapse-btn card-collapse-btn" data-card-toggle="' + key + '" aria-expanded="true">看完了，收合這張 ▴</button>';
+  h += "</article>";
   return h;
 }
 /* JS段06：篩選、排序、結果列、載入更多與空狀態 */
-var PAGE_SIZE = 30, shownCount = PAGE_SIZE, lastFilterKey = "";
+var PAGE_SIZE = 30, shownCount = PAGE_SIZE, lastFilterKey = "", lastCollapseResetKey = "";
 function filterKey() {
   return [state.cat, state.region, state.q, state.interest, state.sort, state.favOnly, state.radius,
     state.funPeriod, state.loc ? state.loc.label : ""].join("|");
@@ -3677,6 +3759,13 @@ function clearFilters() {
   render();
 }
 function render() {
+  /* 換分類／地區／搜尋／興趣／只看收藏／榜單期間＝重新瀏覽，逐卡收合全部打開（搜尋到卻只剩一行會找不到）；
+     收藏切換、排序、半徑、載入更多不重置，看完收好的卡不會自己彈開 */
+  var collapseResetKey = [state.cat, state.region, state.q, state.interest, state.favOnly, state.funPeriod].join("|");
+  if (collapseResetKey !== lastCollapseResetKey) {
+    if (lastCollapseResetKey !== "") collapsedCards = {};
+    lastCollapseResetKey = collapseResetKey;
+  }
   renderTodayBest();
   updateFavReminder();
   updateAdvancedLabel();
@@ -3763,6 +3852,8 @@ function copyText(text, btn, doneMsg) {
 }
 /* 收藏／複製情報／清除篩選：事件委派，卡片重繪後仍有效 */
 document.addEventListener("click", function (e) {
+  var cardToggleBtn = e.target.closest ? e.target.closest("[data-card-toggle]") : null;
+  if (cardToggleBtn) { toggleCardCollapse(cardToggleBtn); return; }
   var clearBtn = e.target.closest ? e.target.closest("[data-clear]") : null;
   if (clearBtn) { clearFilters(); revealResults(); return; }
   var goTaiwanBtn = e.target.closest ? e.target.closest("[data-gotaiwan]") : null;
