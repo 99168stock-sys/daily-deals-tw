@@ -512,10 +512,15 @@ JS段04：搜尋輸入與排行榜頁籤（影片三榜＋爆棚每週／每月�
   .card .price{font-size:1.35rem;font-weight:900}
   .card p{line-height:1.65}
   .badge{border-radius:999px}
-  .funtabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .funtabs .funtab:last-child{grid-column:1/-1}
-  @media(min-width:760px){.funtabs{grid-template-columns:repeat(3,1fr)}.funtabs .funtab:last-child{grid-column:auto}}
-  .funtab{border-radius:18px;box-shadow:0 4px 14px rgba(160,0,20,.12)}
+  /* 排行榜頁籤等寬並排：爆棚左週右月各半、影片日／週／月三等分，同高同字級、置中 */
+  .funtabs{display:grid;gap:10px;align-items:stretch}
+  #hotTabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #funTabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .funtab{border-radius:18px;box-shadow:0 4px 14px rgba(160,0,20,.12);width:100%;height:100%;min-height:64px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 6px}
+  .funtab small{margin-top:2px;font-size:.8rem;line-height:1.35;text-align:center;white-space:nowrap}
+  .resultbar{line-height:1.55}
+  @media(max-width:420px){.funtab{font-size:.98rem}.funtab small{font-size:.74rem}}
   @media(max-width:640px){
     .card{padding:15px}
     #chips .chip{font-size:.95rem;min-height:54px;padding:7px 10px}
@@ -690,18 +695,18 @@ JS段04：搜尋輸入與排行榜頁籤（影片三榜＋爆棚每週／每月�
     </ul>
     </div>
   </section>
-    <div class="funnote" id="funNote" hidden>爆笑影片只收真的好笑：喜劇／搞笑短劇／整人反轉／綜藝笑點片段／搞笑創作者（阿翰、無尊、這群人、油條兄弟、羅時豐搞笑片段等）；新聞、霸總短劇、音樂、舞蹈、偶像、寵物賣萌、純業配不收，那些歸最夯榜。每日榜為近 2 天貼文、每週／每月榜完整 1–20 名，依讚＋留言排序（2026/12/31 統計），每張卡都有「笑點」說明。不分地區、不算距離，GPS 半徑也不會藏起它們；排序固定照榜單名次 1→20，切換地區／排序／半徑不會改變榜單。</div>
-    <div class="funnote trendnote" id="trendNote" hidden>最夯影片只收非搞笑：音樂、舞蹈、劇情、寵物、偶像、新聞等，與爆笑榜零重複——同一支影片只出現在一邊。每日榜為近 2 天貼文、每週／每月榜完整 1–20 名，依各社群讚＋留言排序（2026/12/31 統計）。不分地區、不算距離，GPS 半徑也不會藏起它們；排序固定照榜單名次 1→20，切換地區／排序／半徑不會改變榜單。</div>
+    <div class="funnote" id="funNote" hidden>只收真的好笑（喜劇／搞笑短劇／整人反轉／綜藝笑點）；新聞、音樂、寵物等歸最夯榜。依讚＋留言排名（每日 1–10 名、每週／每月 1–20 名），不分地區。</div>
+    <div class="funnote trendnote" id="trendNote" hidden>只收非搞笑（音樂、舞蹈、劇情、寵物、新聞等），與爆笑榜零重複。依讚＋留言排名（每日 1–10 名、每週／每月 1–20 名），不分地區。</div>
     </div>
     <div class="funtabs" id="funTabs" role="group" aria-label="影片排行榜期間" hidden>
-      <button type="button" class="funtab" data-funperiod="day" aria-pressed="true">每日統計<small>近 2 天貼文 12/30–12/31・依讚＋留言排序</small></button>
-      <button type="button" class="funtab" data-funperiod="week" aria-pressed="false">每週統計<small>近一週貼文 12/24–12/31・1–20 名</small></button>
-      <button type="button" class="funtab" data-funperiod="month" aria-pressed="false">每月統計<small>近一個月貼文 11/30–12/31・1–20 名</small></button>
+      <button type="button" class="funtab" data-funperiod="day" aria-pressed="true">每日統計<small>12/30–12/31</small></button>
+      <button type="button" class="funtab" data-funperiod="week" aria-pressed="false">每週統計<small>12/24–12/31</small></button>
+      <button type="button" class="funtab" data-funperiod="month" aria-pressed="false">每月統計<small>11/30–12/31</small></button>
     </div>
     <div class="funnote hotnote" id="hotNote" hidden></div>
     <div class="funtabs" id="hotTabs" role="group" aria-label="爆棚餐廳景點統計期間" hidden>
-      <button type="button" class="funtab hotTab" data-hotperiod="week" aria-pressed="true">每週統計<small data-hotcount="week">近一週貼文 12/24–12/31・1–20 名</small></button>
-      <button type="button" class="funtab hotTab" data-hotperiod="month" aria-pressed="false">每月統計<small data-hotcount="month">近一個月貼文 11/30–12/31・1–20 名</small></button>
+      <button type="button" class="funtab hotTab" data-hotperiod="week" aria-pressed="true">每週統計<small data-hotcount="week">12/24–12/31</small></button>
+      <button type="button" class="funtab hotTab" data-hotperiod="month" aria-pressed="false">每月統計<small data-hotcount="month">11/30–12/31</small></button>
     </div>
     <div class="resultbar" id="resultBar" aria-live="polite"></div>
   </div>
@@ -719,6 +724,7 @@ JS段04：搜尋輸入與排行榜頁籤（影片三榜＋爆棚每週／每月�
     <details id="updateLog">
       <summary>每日更新紀錄（點開看查核證據）</summary>
       <div class="footer-body">
+    <p><b>2026/12/31 週／月榜頁籤排版修正</b>：舊樣式把最後一個頁籤拉滿整排，造成每週統計只有一半寬、每月統計兩倍寬，看起來不對稱。改成<b>左邊每週、右邊每月，左右等寬各半、同高同字級、文字置中</b>；影片每日／每週／每月三榜一併改三等分等寬。頁籤小字精簡為日期＋則數，結果說明框同步精簡（顯示幾則／分類／地區／榜單名次），切換與數字聯動不變。</p>
     <p><b>2026/12/31 爆棚週／月榜名次修正（回答：為什麼名次跳來跳去）</b>：原因有兩個——舊榜沒有截前 20 名（餐廳每週 24 則、每月 63 則、景點每週 23 則、每月 34 則全列），而且預設篩高雄時卡片還顯示全區名次，所以看到 2、3、4、5、7、9…跳號。本次改成：<b>拿掉「全部爆棚」頁籤，只留每週統計／每月統計，預設週榜</b>；每榜依讚＋留言取<b>前 20 名、名次 1→20 連續不跳號</b>，排序鎖定互動數，換排序不會打亂；<b>換地區就依該地區重新排名 1..20</b>，徽章會寫地區（如「高雄每週統計第 1 名」）。實話：高雄近一週有讚數的爆棚餐廳只有 13 家、景點只有 8 處（景點每月 14 處），湊不到 20 名就不灌水，榜上明寫入榜幾則、名次 1–13／1–8 連續排；切「全部地區」就是完整 1–20 名（餐廳週／月、景點週／月全區都超過 20 則入榜資格，取前 20）。20 名外、沒有貼文日期或讚數的卡不進榜（仍可在「全部」分類看到）。</p>
     <p><b>2026/12/31 好市多／各大門市／各大百貨大擴充（回答：之前好市多沒有全部搜出來）</b>：先說實話——之前好市多只有精選20則，不是全部。本次逐一掃描補齊：<b>好市多20→84則</b>（掃描來源：好市多官網優惠頁 costco.com.tw/savings 確認檔期、Daybuy年節優惠整理、會員優惠護照完整表；本期第一波DM 2026/12/21–2027/1/17補齊43則共63則、平日限定2026/12/21–2027/1/15週一至週五9則、僅限線上購物12則並標「線上限定・高雄可下單」不冒充門市可買；2027/1/4新春年貨、1/11圍爐年菜、1/18第二波尚未開始，未計入，將於每日更新到檔期再補；賣場內隱藏出清價天天變動、未逐一收錄，不宣稱全賣場每一張價牌都收了）。<b>各大門市23→69則</b>（新增46則：全聯DM買一送一6、大全聯電器4、7-ELEVEN精品咖啡買7送7共3、全家4、萊爾富5、OKmart2、屈臣氏嘉年華4、康是美新加入5含義享門市88折、寶雅新加入4十分賺回饋、全國電子新加入6本週特價含Samsung 65吋OLED 28,888元、燦坤北方電暖器3；掃描來源：全聯官方新聞與電子DM、NOWnews／ETtoday跨年超商整理、中華日報屈臣氏嘉年華、義享官網康是美、寶雅官方活動頁、全國電子官方Facebook）。<b>各大百貨高雄七家36→71則、每家至少10則</b>（新增35則：漢神巨蛋+6共10、漢神本館+7共10、夢時代+2共10、高雄大遠百+3共10、高雄SOGO+7共10、義享+4共10、新光三越左營+6共10；掃描來源：玉山漢神巨蛋聯名卡、漢神巨蛋／本館官網、夢時代Facebook、遠東百貨官方活動頁、SOGO高雄店官網銀行獻禮、義享官網七大銀行滿額禮、左營新光跨年慶報導；查無確切門檻者未編造，如義享寶可夢快閃滿額贈未查到確切門檻故未列）。高雄找便宜119→264則（好市多84＋家樂福20＋各大百貨71＋各大門市69＋蝦皮20），五類先收合、標題與則數永遠看得到，分類／五類／進階通路快篩／結果列數字即時聯動。總則數更新為 <b>1,256 則</b>（1,111＋145）。</p>
     <p><b>2026/12/31「找便宜」改名「高雄找便宜」＋五類收合</b>：只針對高雄的商店及網路商店，外縣市專屬（台北／台南／台中百貨等）不再列入此專區（仍可在「買的用的」依地區看）。點進去先看到五類收合列——<b>好市多、家樂福、各大百貨、各大門市、蝦皮商城</b>，每類顯示則數，點哪類展開哪類卡片、再點收合，標題一直看得到，看完一類底部也有「收合」鈕捲回標題；逐卡收合照常保留。新增<b>各大門市特價23則</b>（全聯火鍋祭湯底89元起／紡織滿499折40、大全聯米油滿499折50／電器尾牙派對大家電每滿5,000折500／聲寶冰箱9,999元、全家特濃咖啡單杯39元、7-ELEVEN買2送2與買1送1、萊爾富卡布奇諾買1送1、OKmart美式加茶葉蛋49元、屈臣氏加1元多1件／醫美滿688送100／688元福袋／週三玉山日滿888贈3萬點、燦坤全館5折起／Panasonic空調29,920元，皆附真實來源連結、高雄門市可買並附一鍵導航）。分類／五類標題／進階通路快篩／結果列數字即時聯動（五類則數加總＝分類數字＝結果列共幾則）。總則數更新為 <b>1,111 則</b>（1,088＋23）。</p>
@@ -4361,8 +4367,8 @@ function updateFacetCounts() {
   if (state.cat === "hot" || state.cat === "spot") {
     document.querySelectorAll("[data-hotcount]").forEach(function (el) {
       var period = el.dataset.hotcount;
-      el.textContent = HOT_PERIODS[period].range + "・1–20 名・目前篩選 " +
-        countPreview({ hotPeriod: period }) + " 則（全區前 " + hotBoardN(state.cat, period) + " 名）";
+      el.textContent = HOT_PERIODS[period].range.replace(/^近[^ ]*貼文 /, "") + "・" +
+        countPreview({ hotPeriod: period }) + " 則";
     });
   }
   channelChipsEl.querySelectorAll(".chip[data-channel]").forEach(function (b) {
@@ -4758,11 +4764,9 @@ function render() {
   if (onHotSpot) {
     hotNoteEl.classList.toggle("spotnote", state.cat === "spot");
     var regionBoardN = hotBoardN(state.cat, state.hotPeriod, state.region);
-    hotNoteEl.textContent = CAT_LABEL[state.cat] + "只分每週統計（近一週貼文 12/24–12/31）／每月統計（近一個月貼文 11/30–12/31），預設週榜；" +
-      "每榜依讚＋留言取前 20 名，名次 1→20 連續不跳號，排序鎖定互動數，換排序不會打亂（2026/12/31 統計）。" +
-      "目前地區「" + regionDisplayName(state.region) + "」" + HOT_PERIODS[state.hotPeriod].label + "入榜 " + regionBoardN + " 則，名次 1–" + regionBoardN + " 連續排" +
-      (regionBoardN < 20 ? "（該地區這段期間有讚數的貼文就這些，不灌水湊 20；切「全部地區」看完整 1–20 名）" : "") +
-      "；換地區依該地區重新排名，搜尋／興趣／收藏只縮小顯示、名次保留地區榜名次。沒有貼文日期或讚數、或 20 名外者不進榜。";
+    hotNoteEl.textContent = "依讚＋留言排名，名次連續不跳號。" + regionDisplayName(state.region) +
+      HOT_PERIODS[state.hotPeriod].label + "入榜 " + regionBoardN + " 則（名次 1–" + regionBoardN + "）" +
+      (regionBoardN < 20 ? "，不足 20 不灌水；切「全部地區」看完整 1–20 名。" : "。");
     hotTabsEl.querySelectorAll(".funtab").forEach(function (x) {
       x.classList.toggle("hotTab", state.cat === "hot");
       x.classList.toggle("spotTab", state.cat === "spot");
@@ -4779,17 +4783,15 @@ function render() {
     : onHotSpot ? "榜單名次 1→" + hotBoardN(state.cat, state.hotPeriod, state.region) + "（鎖定讚＋留言）"
     : { recommend: "推薦排序", heat: "熱度高→低", dist: "距離近→遠", expiry: "到期日近→遠", price: "價格低→高" }[state.sort];
   document.getElementById("resultBar").innerHTML =
-    "<span>目前顯示 <b>" + shownList.length + "</b>／共 " + list.length + " 則｜分類：" + catName + "｜地區：" + regionName +
-    "｜排序：" + sortName +
-    (state.sort === "heat" && state.cat !== "fun" && state.cat !== "trend" && !onHotSpot ? "（有讚數的在前、無讚數資料排後面但不消失，會依到期先後排）" : "") +
-    ((state.cat === "fun" || state.cat === "trend") ? "・" + (state.cat === "trend" ? "最夯" : "") + FUN_PERIODS[state.funPeriod].label + "榜（" + FUN_PERIODS[state.funPeriod].range + "）1–20 名・不分地區"
-      : onHotSpot ? "・" + hotRegionLabel(state.region) + HOT_PERIODS[state.hotPeriod].label + "榜（" + HOT_PERIODS[state.hotPeriod].range + "，入榜 " + hotBoardN(state.cat, state.hotPeriod, state.region) + " 則・前 20 名，依讚＋留言排序）"
-      : (videoInList ? "（含不分地區的爆笑／最夯影片 " + videoInList + " 支）" : "")) +
-    (state.cat === "bargain" ? "・只收高雄商店＋網路商店・點分類標題展開／收合" : "") +
-    (state.favOnly ? "・只看收藏" : "") +
-    (state.interest !== "all" ? "・興趣：" + interestName(state.interest) : "") +
-    (state.loc ? "・定位：" + esc(state.loc.label) + (state.radius ? "・附近 " + state.radius + " 公里內（影片不分地區）" : "") : "") +
-    (state.q ? "・搜尋「" + esc(state.q) + "」" : "") + "</span>" +
+    "<span>顯示 <b>" + shownList.length + "</b>／共 " + list.length + " 則｜" + catName + "｜" + regionName +
+    ((state.cat === "fun" || state.cat === "trend") ? "｜" + FUN_PERIODS[state.funPeriod].label + " 1–" + boardN(state.cat, state.funPeriod) + " 名"
+      : onHotSpot ? "｜" + HOT_PERIODS[state.hotPeriod].label + " 1–" + hotBoardN(state.cat, state.hotPeriod, state.region) + " 名"
+      : "｜排序：" + sortName + (videoInList ? "（含影片 " + videoInList + " 支）" : "")) +
+    (state.cat === "bargain" ? "｜點分類標題展開／收合" : "") +
+    (state.favOnly ? "｜只看收藏" : "") +
+    (state.interest !== "all" ? "｜興趣：" + interestName(state.interest) : "") +
+    (state.loc ? "｜定位：" + esc(state.loc.label) + (state.radius ? "・附近 " + state.radius + " 公里內" : "") : "") +
+    (state.q ? "｜搜尋「" + esc(state.q) + "」" : "") + "</span>" +
     '<button type="button" class="btn" data-clear="1">清除篩選</button>';
   var loadMoreBtn = document.getElementById("loadMoreBtn");
   if (!isBargain && list.length > shownList.length) { /* 高雄找便宜展開哪類就看完哪類，不分頁藏卡 */
