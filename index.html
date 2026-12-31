@@ -48,16 +48,17 @@
 2855｜10｜資料段：2026-12-30 全台大掃描新增・澎湖（9則）
 2865｜10｜資料段：2026-12-30 全台大掃描新增・金門（9則）
 2875｜13｜資料段：2026-12-30 全台大掃描新增・馬祖（10則）
-2888｜120｜JS段01：日期、去重、縣市歸屬與資料完整度防呆
-3008｜196｜JS段02：每日統計、收合、今日最殺抽籤與收藏提醒
-3204｜127｜JS段03：全域狀態、地區下拉、分類與興趣快篩
-3331｜30｜JS段04：搜尋輸入與影片排行榜頁籤
-3361｜116｜JS段05：卡片標籤、省多少、導航與卡片HTML
-3477｜156｜JS段06：篩選、排序、結果列、載入更多與空狀態
-3633｜97｜JS段07：複製、收藏、回報失效、清除篩選等卡片操作
-3730｜250｜JS段08：位置、GPS、附近3公里、半徑與地名輸入
-3980｜94｜JS段09：找最便宜、五平台比價與照片預覽
-超標預警：目前最大區塊 250 行（JS段08：位置、GPS、附近3公里、半徑與地名輸入），無區塊超過300行；若新增後任一段接近280行，先拆新區塊再加功能。
+2916｜26｜資料段：2026-12-31 補登新增（情報15則＋爆笑新片6支＋最夯新片4支）
+2944｜135｜JS段01：日期、去重、縣市歸屬與資料完整度防呆（影片三榜自動重排）
+3079｜197｜JS段02：每日統計、收合、今日最殺抽籤與收藏提醒
+3276｜127｜JS段03：全域狀態、地區下拉、分類與興趣快篩
+3403｜30｜JS段04：搜尋輸入與影片排行榜頁籤
+3433｜116｜JS段05：卡片標籤、省多少、導航與卡片HTML
+3549｜156｜JS段06：篩選、排序、結果列、載入更多與空狀態
+3705｜97｜JS段07：複製、收藏、回報失效、清除篩選等卡片操作
+3802｜251｜JS段08：位置、GPS、附近3公里、半徑與地名輸入
+4053｜94｜JS段09：找最便宜、五平台比價與照片預覽
+超標預警：目前最大區塊 251 行（JS段08：位置、GPS、附近3公里、半徑與地名輸入），無區塊超過300行；若新增後任一段接近280行，先拆新區塊再加功能。
 維護方法：改資料找資料段，改外觀找CSS段，改按鈕行為找JS段；改完逐一實測分類、地區（高雄／台南／全台灣／全台通用／國外／全部逐一切換，確認分類數字跟著變、且選中地區數字＝選中分類數字＝結果列共幾則）、排序、搜尋（數字跟著搜尋變）、收合、影片頁籤、複製、收藏與複製收藏清單、抽籤、今日最殺看這張卡、GPS、附近3公里、興趣標籤、導航與找最便宜。資料防呆：日期異常或缺欄位的卡會自動隱藏並在主控台警告，不會整頁崩潰；頁面跨午夜會自動重新載入。
 驗收標準：每個按鈕點了要有明顯反應（pressed狀態、結果列筆數、狀態文字、捲到結果或開啟正確連結）；必填未填要有提示；連點不應重複開窗或狀態錯亂。
 -->
@@ -419,7 +420,7 @@
     *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
   }
 </style>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json" />
 </head>
 <body>
 
@@ -564,13 +565,13 @@
         <option value="price">價格低到高</option>
       </select>
     </div>
-    <div class="funnote" id="funNote" hidden>爆笑影片只收真的好笑：喜劇／搞笑短劇／整人反轉／綜藝笑點片段／搞笑創作者（阿翰、無尊、這群人、油條兄弟、羅時豐搞笑片段等）；新聞、霸總短劇、音樂、舞蹈、偶像、寵物賣萌、純業配不收，那些歸最夯榜。三個排行榜每榜完整 1–20 名，依讚＋留言×10 加權排序（笑到留言優先，2026/12/30 統計），每張卡都有「笑點」說明。不分地區、不算距離，GPS 半徑也不會藏起它們；排序固定照榜單名次 1→20，切換地區／排序／半徑不會改變榜單。</div>
-    <div class="funnote trendnote" id="trendNote" hidden>最夯影片只收非搞笑：音樂、舞蹈、劇情、寵物、偶像、新聞等，與爆笑榜零重複——同一支影片只出現在一邊。三個排行榜每榜完整 1–20 名，依各社群讚＋留言排序（2026/12/30 統計）。不分地區、不算距離，GPS 半徑也不會藏起它們；排序固定照榜單名次 1→20，切換地區／排序／半徑不會改變榜單。</div>
+    <div class="funnote" id="funNote" hidden>爆笑影片只收真的好笑：喜劇／搞笑短劇／整人反轉／綜藝笑點片段／搞笑創作者（阿翰、無尊、這群人、油條兄弟、羅時豐搞笑片段等）；新聞、霸總短劇、音樂、舞蹈、偶像、寵物賣萌、純業配不收，那些歸最夯榜。每日榜為近 2 天貼文、每週／每月榜完整 1–20 名，依讚＋留言排序（2026/12/31 統計），每張卡都有「笑點」說明。不分地區、不算距離，GPS 半徑也不會藏起它們；排序固定照榜單名次 1→20，切換地區／排序／半徑不會改變榜單。</div>
+    <div class="funnote trendnote" id="trendNote" hidden>最夯影片只收非搞笑：音樂、舞蹈、劇情、寵物、偶像、新聞等，與爆笑榜零重複——同一支影片只出現在一邊。每日榜為近 2 天貼文、每週／每月榜完整 1–20 名，依各社群讚＋留言排序（2026/12/31 統計）。不分地區、不算距離，GPS 半徑也不會藏起它們；排序固定照榜單名次 1→20，切換地區／排序／半徑不會改變榜單。</div>
     </div>
     <div class="funtabs" id="funTabs" role="group" aria-label="影片排行榜期間" hidden>
-      <button type="button" class="funtab" data-funperiod="day" aria-pressed="true">每日統計<small>近 2 天貼文 12/29–12/30・1–20 名</small></button>
-      <button type="button" class="funtab" data-funperiod="week" aria-pressed="false">每週統計<small>近 7 天貼文 12/23–12/30・1–20 名</small></button>
-      <button type="button" class="funtab" data-funperiod="month" aria-pressed="false">每月統計<small>近 30 天貼文 11/30–12/30・1–20 名</small></button>
+      <button type="button" class="funtab" data-funperiod="day" aria-pressed="true">每日統計<small>近 2 天貼文 12/30–12/31・依讚＋留言排序</small></button>
+      <button type="button" class="funtab" data-funperiod="week" aria-pressed="false">每週統計<small>近 7 天貼文 12/24–12/31・1–20 名</small></button>
+      <button type="button" class="funtab" data-funperiod="month" aria-pressed="false">每月統計<small>近 30 天貼文 11/30–12/31・1–20 名</small></button>
     </div>
     <div class="resultbar" id="resultBar" aria-live="polite"></div>
   </div>
@@ -583,14 +584,23 @@
 
   <!-- HTML段06：頁尾、分類定義與資料入口 -->
   <footer>
+    <details id="updateLog">
+      <summary>每日更新紀錄（點開看查核證據）</summary>
+      <div class="footer-body">
+    <p><b>2026/12/31（四）每日更新</b>：今日累計新增 50 則（第一版 25 則＋本版補登 25 則：情報 15 則、爆笑新片 6 支、最夯新片 4 支）、移除過期 1 則（花季度假飯店湯泉美饌，優惠到 12/30），總則數 797 則（昨日 748 則）。本版另掃到 17 則與既有同活動重複（雄嗨趴跨年晚會、義大世界煙火、涮之華夢時代、台南好Young、屏東燈節、基隆國門廣場市集、西湖食農、彰化月影燈季、竹山燈會、虎尾糖都嘉年華、嘉義市跨年、阿里山日出印象、鯉魚潭光影節、台東跨年、澎湖跨年、馬祖跨年、春三朝午），已跳過不重複收錄，避免同一活動灌水兩張卡；西市場市集＋河樂廣場燈節為連假組合行程，另行收錄。</p>
+    <p>今天實際掃描的來源：PTT Lifeismoney、Dcard、WalkerLand、Klook／KKday 比價、百貨檔期、全聯／家樂福（萬家福）／好市多、縣市政府觀光局（經媒體轉載）、夜市商圈、食尚玩家、NOWnews（高雄跨年卡司、超商咖啡、夢時代新店）、TVBS 新聞（超商咖啡）、街巷電台（高雄 1 月活動）、活動彙整 event.aire.tw（高雄免費活動）、屈臣氏 2027 嘉年華報導、2027 年菜預購整理（全聯／萬家福／全家／7-ELEVEN）、年末機票大促比較（國泰日本線折碼）、日本福袋指南、美食部落格（鴨點棧華夏店）等。</p>
+    <p>今天未掃的來源（明寫不假裝）：FB 在地社團、IG／Threads 原貼部分、訂位平台逐站、GOMAJI 站內即時庫存。爆笑／最夯影片三榜已更新至 2026/12/31 統計：每日榜近 2 天貼文（12/30–12/31）、每週榜近 7 天（12/24–12/31）、每月榜近 30 天（11/30–12/31），依讚＋留言重排，爆笑與最夯零重複。</p>
+    <p>各縣市則數（更新後）：高雄 120、全台通用 58、台北 52、新北 48、基隆 22、桃園 43、新竹 34、苗栗 21、台中 47、彰化 20、南投 20、雲林 20、嘉義 23、台南 43、屏東 21、宜蘭 23、花蓮 20、台東 19、澎湖 14、金門 14、馬祖 12、國外 19、爆笑／最夯影片 84，合計 797 則。縣市目標（六都 40+、桃園新竹台南 30+、其他 15+、離島 8+）目前全數達標。</p>
+      </div>
+    </details>
     <details id="footerDetails">
       <summary>說明與資料來源（點開看）</summary>
       <div class="footer-body">
     <p><b>2026/12/30 全台大掃描補量</b>：本次新增 347 則（台北+25、新北+38、台中+30、台南+26、桃園+31、新竹+25、基隆+14、苗栗+14、彰化+15、南投+16、雲林+15、嘉義+16、屏東+13、宜蘭+12、花蓮+14、台東+15、澎湖+9、金門+9、馬祖+10），來源包含活動彙整、市集懶人包、縣市政府與觀光活動、百貨與餐廳報導、WalkerLand、食尚玩家、NOWnews、集時通等；每則都有價格、期間、地點與來源連結，縣市標籤依實際地點，不把在地活動標成全台通用。興趣快篩會記住這次開啟的選擇；附近3公里、到期倒數、省多少標籤與一鍵導航都在卡片與定位區可直接使用。</p>
-    <p><b>情報每日更新</b>，本版查核日期：2026 年 12 月 30 日。每日掃描範圍：高雄、台灣各縣市與全世界熱門城市（日本、韓國、東南亞、港澳等）的吃喝玩樂特價、新開幕與社群爆棚餐廳／景點，以及社群最近最夯的好笑影片。2026/12/30 已針對其他縣市認真補掃一大批（台北、新北、基隆、桃園、新竹、苗栗、台中、彰化、南投、雲林、嘉義、台南、屏東、宜蘭、花蓮、台東、澎湖、金門、馬祖的社群爆棚餐廳／景點、餐飲住宿優惠與跨年／一月活動），各縣市筆數見地區下拉選單；離島與東部冬季活動本就較少，有新情報會再補。價格、期間與名額以店家及通路公告為準，出發或下單前請先確認；熱門跨年場次可能已額滿。</p>
+    <p><b>情報每日更新</b>，本版查核日期：2026 年 12 月 31 日。每日掃描範圍：高雄、台灣各縣市與全世界熱門城市（日本、韓國、東南亞、港澳等）的吃喝玩樂特價、新開幕與社群爆棚餐廳／景點，以及社群最近最夯的好笑影片。2026/12/30 已針對其他縣市認真補掃一大批（台北、新北、基隆、桃園、新竹、苗栗、台中、彰化、南投、雲林、嘉義、台南、屏東、宜蘭、花蓮、台東、澎湖、金門、馬祖的社群爆棚餐廳／景點、餐飲住宿優惠與跨年／一月活動），各縣市筆數見地區下拉選單；離島與東部冬季活動本就較少，有新情報會再補。價格、期間與名額以店家及通路公告為準，出發或下單前請先確認；熱門跨年場次可能已額滿。</p>
     <p>地區下拉選單預設「高雄」，點開可選全台灣各縣市、全台灣、全台通用、國外與全部地區，地區、分類與興趣每個選項的數字都是依目前其他篩選（地區／分類／搜尋／興趣）即時重算的預覽則數，點下去看到的則數會和數字相同，選中項數字與結果列「共幾則」一致；選高雄只看高雄、選台南只看台南，不混其他地區，超商／網購那種全台都用得到的歸「全台通用」，「全台灣」則是各縣市加全台通用一次看完，該縣市目前沒有情報時會明說並提示可切全台灣看，「國外」為台灣以外國家城市；爆笑／最夯影片不分地區，選任何地區都看得到，GPS 距離與半徑也不會把它藏起來；標示「剩 N 天」的情報到期後會自動從篩選結果隱藏（切到「全部地區＋全部分類」時變灰沉底供回顧），點「看來源」可核對原始公告或報導。</p>
-    <p>「爆棚餐廳」「爆棚景點」以最近一個月（2026/11/30–12/30）社群爆紅貼文為主，社群卡標示貼文日期方便判斷新舊，另收錄最新開幕、重新開放、聯名期間限定與即將開幕的店家與景點；熱度為查核當下該貼文的按讚／留言數，票價與開放時間未查證者不標示、出發前請點來源確認。演唱會票價以售票系統為準、餘票未查證，標示「已取消」的場次勿買黃牛票。距離為直線距離，國外情報以公里數顯示，實際路程請以地圖導航為準。「爆笑影片」不分地區，只收真的好笑的影片（喜劇／搞笑短劇／整人反轉／綜藝笑點／搞笑創作者；新聞、霸總短劇、音樂、舞蹈、偶像、寵物賣萌、純業配不收），分每日統計（近 2 天貼文）、每週統計（近 7 天）、每月統計（近 30 天）三個排行榜，每榜完整 1–20 名，依讚＋留言×10 加權排序、笑到留言優先（2026/12/30 統計）；卡片標示名次、笑點、創作者、平台、貼文日期、讚數與留言數，點「看影片」連到原始貼文，線上看、不計距離。沒有來源連結的情報會標「以店家公告為準」，不留空白。</p>
-    <p>「最夯影片」只收非搞笑（音樂、舞蹈、劇情、寵物、偶像、新聞等），與爆笑榜零重複、同一支影片只出現在一邊，同樣分每日統計（近 2 天貼文）、每週統計（近 7 天）、每月統計（近 30 天）三個排行榜，每榜完整 1–20 名，依讚＋留言排序（2026/12/30 統計），不分地區、線上看、不計距離。「找最便宜」專區打商品名只更新蝦皮、momo、PChome、Google 購物、飛比價格五個平台的比價連結、不會跳頁，點哪個平台才開哪個，按「一鍵比價」才五個一起開，照片上傳只在本機預覽、辨識請把照片傳給 Muse 聊天或用 Google Lens；比價請看含運費總價、賣家評價與是否官方店，價格以各平台即時顯示為準。</p>
+    <p>「爆棚餐廳」「爆棚景點」以最近一個月（2026/11/30–12/31）社群爆紅貼文為主，社群卡標示貼文日期方便判斷新舊，另收錄最新開幕、重新開放、聯名期間限定與即將開幕的店家與景點；熱度為查核當下該貼文的按讚／留言數，票價與開放時間未查證者不標示、出發前請點來源確認。演唱會票價以售票系統為準、餘票未查證，標示「已取消」的場次勿買黃牛票。距離為直線距離，國外情報以公里數顯示，實際路程請以地圖導航為準。「爆笑影片」不分地區，只收真的好笑的影片（喜劇／搞笑短劇／整人反轉／綜藝笑點／搞笑創作者；新聞、霸總短劇、音樂、舞蹈、偶像、寵物賣萌、純業配不收），分每日統計（近 2 天貼文 12/30–12/31）、每週統計（近 7 天 12/24–12/31）、每月統計（近 30 天 11/30–12/31）三個排行榜，每日榜為近 2 天貼文、每週／每月榜完整 1–20 名，依讚＋留言排序（2026/12/31 統計）；卡片標示名次、笑點、創作者、平台、貼文日期、讚數與留言數，點「看影片」連到原始貼文，線上看、不計距離。沒有來源連結的情報會標「以店家公告為準」，不留空白。</p>
+    <p>「最夯影片」只收非搞笑（音樂、舞蹈、劇情、寵物、偶像、新聞等），與爆笑榜零重複、同一支影片只出現在一邊，同樣分每日統計（近 2 天貼文 12/30–12/31）、每週統計（近 7 天 12/24–12/31）、每月統計（近 30 天 11/30–12/31）三個排行榜，每週／每月榜完整 1–20 名，依讚＋留言排序（2026/12/31 統計），不分地區、線上看、不計距離。「找最便宜」專區打商品名只更新蝦皮、momo、PChome、Google 購物、飛比價格五個平台的比價連結、不會跳頁，點哪個平台才開哪個，按「一鍵比價」才五個一起開，照片上傳只在本機預覽、辨識請把照片傳給 Muse 聊天或用 Google Lens；比價請看含運費總價、賣家評價與是否官方店，價格以各平台即時顯示為準。</p>
       </div>
     </details>
   </footer>
@@ -610,7 +620,7 @@ var CATS = [
 ];
 var CAT_LABEL = { eat: "吃喝", hot: "爆棚餐廳", spot: "爆棚景點", play: "玩樂", fun: "爆笑影片", trend: "最夯影片", buy: "買的用的" };
 
-/* 情報快照：2026-12-30 查核。start/end 為活動期間（含首尾日）。 */
+/* 情報快照：2026-12-31 查核。start/end 為活動期間（含首尾日）。 */
 var DEALS = [
   { cat:"eat", area:"高雄・前鎮", title:"饗食天堂高雄夢時代店 跨年限定晚餐",
     price:"1,598 元", unit:"/人 +10%", start:"2026-12-31", end:"2026-12-31",
@@ -1060,8 +1070,8 @@ var DEALS = [
     point:"首爾樂天世界的夜間燈光節，Visit Seoul 12/7 的 FB 影片介紹；去首爾玩想排夜間行程可參考，活動期間與票價以來源貼文／園區公告為準。",
     heat:"Facebook・Visit Seoul 2026/12/07 影片", lat:37.511, lng:127.098,
     src:"Facebook・Visit Seoul", url:"https://www.facebook.com/reel/1997027244589026/" },
-  /* 爆笑影片三榜（只收真的好笑，2026-12-30 統計，依讚＋留言×10 加權排序，同一支跨平台只留最高，不分地區、不計距離）：
-     每日榜＝近 2 天貼文（12/29–12/30）、每週榜＝近 7 天（12/23–12/30）、每月榜＝近 30 天（11/30–12/30），每榜完整 1–20 名；ranks 為三榜名次，0＝未入該榜 */
+  /* 爆笑影片三榜（只收真的好笑，2026-12-31 統計，依讚＋留言排序，同一支跨平台只留最高，不分地區、不計距離）：
+     每日榜＝近 2 天貼文（12/30–12/31）、每週榜＝近 7 天（12/24–12/31）、每月榜＝近 30 天（11/30–12/31）；名次由 JS段01 自動重排，ranks 為紀錄值 */
   { cat:"fun", area:"Oppa Huy IDol", title:"Oppa Huy IDol 少甜吐飲料", ranks:{day:1,week:2,month:3},
     price:"38,000 讚", unit:"・230 則留言", start:"2026-12-29", noExpire:true,
     period:"貼文日期 2026/12/29", place:"Facebook",
@@ -1595,12 +1605,6 @@ var DEALS = [
     point:"聖誕跨年慶全館滿額贈、銀行滿額送好禮與卡友專屬禮，部分贈品已兌換完畢；門檻與剩餘名額以百貨公告為準。",
     lat:22.622, lng:120.303, src:"百貨活動整理", url:"https://biweeklygo.com/Event/Mall?mall=department" },
   /* 玩樂（高雄溫泉住宿）：2026-12-30 查核 */
-  { cat:"play", area:"高雄・田寮", title:"花季度假飯店湯泉美饌 泡湯＋午餐 1,280 元",
-    price:"1,280 元", unit:"/人・泡湯＋午餐", start:"2026-12-30", end:"2026-12-30",
-    period:"週二至週五限定，至 12/30 今天最後一天（下午茶 1,100 元/人）",
-    place:"田寮區崗北路 111 號（座標為概略位置）",
-    point:"泡湯加午餐 1,280 元/人、泡湯加下午茶 1,100 元/人，檔期到今天 12/30 為止，想去先打電話確認名額。",
-    phone:"07-636-2288", lat:22.875, lng:120.360, src:"花季度假飯店", url:"https://www.springhill.com.tw/news/ins.php?index_id=455" },
   { cat:"play", area:"高雄・田寮", title:"花季度假飯店日暮湯屋平日券 1,398 元",
     price:"1,398 元", was:"原價 2,200 元", start:"2026-12-30", end:"2027-12-31",
     period:"平日券，使用期限至 2027/12/31",
@@ -2883,7 +2887,59 @@ var DEALS = [
   {"cat":"play","region":"taiwan","regionLabel":"台灣・馬祖","area":"馬祖・莒光","title":"雄獅秋豐祭馬祖東西莒鐵堡芹壁3日","price":"早鳥折500元・團費以頁面為準","start":"2027-01-01","end":"2027-01-03","period":"1/1、1/2、1/3出發","place":"南竿、北竿、東西莒、鐵堡、芹壁、神祕小海灣","point":"秋豐祭早鳥折500元，團費以雄獅頁面為準","lat":26.16,"lng":119.951,"approxLoc":true,"noPostDate":true,"src":"雄獅旅遊澎湖","url":"https://travel.liontravel.com/category/zh-tw/taiwan/penghu?fr=ev4017mega"},
   {"cat":"play","region":"taiwan","regionLabel":"台灣・馬祖","area":"馬祖・南竿","title":"雄獅感謝祭超值馬祖福山照壁勝利堡3日","price":"超值回饋價・團費以頁面為準","start":"2027-01-01","end":"2027-02-28","period":"2027年1–2月指定出發日","place":"南竿、北竿、福山照壁、勝利堡、媽祖巨神像、芹壁","point":"感謝祭超值回饋價，團費以雄獅頁面為準","lat":26.16,"lng":119.951,"approxLoc":true,"noPostDate":true,"src":"雄獅旅遊澎湖","url":"https://travel.liontravel.com/category/zh-tw/taiwan/penghu?fr=ev4017mega"},
   {"cat":"spot","region":"taiwan","regionLabel":"台灣・馬祖","area":"馬祖・北竿","title":"芹壁聚落冬季石屋走讀免費逛","price":"免費參觀・交通餐飲另計","start":"2027-01-01","end":"2027-03-31","period":"2027年1–3月","place":"北竿芹壁聚落","point":"石屋聚落免費逛，冬季風大注意船班與保暖","lat":26.16,"lng":119.951,"approxLoc":true,"noPostDate":true,"src":"雄獅旅遊澎湖","url":"https://travel.liontravel.com/category/zh-tw/taiwan/penghu?fr=ev4017mega"},
-  {"cat":"spot","region":"taiwan","regionLabel":"台灣・馬祖","area":"馬祖・南竿","title":"勝利堡福山照壁戰地景點走讀","price":"免費參觀・交通另計","start":"2027-01-01","end":"2027-03-31","period":"2027年1–3月","place":"南竿勝利堡與福山照壁","point":"戰地景點免費參觀，開放時間以現場公告為準","lat":26.16,"lng":119.951,"approxLoc":true,"noPostDate":true,"src":"雄獅旅遊澎湖","url":"https://travel.liontravel.com/category/zh-tw/taiwan/penghu?fr=ev4017mega"}
+  {"cat":"spot","region":"taiwan","regionLabel":"台灣・馬祖","area":"馬祖・南竿","title":"勝利堡福山照壁戰地景點走讀","price":"免費參觀・交通另計","start":"2027-01-01","end":"2027-03-31","period":"2027年1–3月","place":"南竿勝利堡與福山照壁","point":"戰地景點免費參觀，開放時間以現場公告為準","lat":26.16,"lng":119.951,"approxLoc":true,"noPostDate":true,"src":"雄獅旅遊澎湖","url":"https://travel.liontravel.com/category/zh-tw/taiwan/penghu?fr=ev4017mega"},
+  /* 資料段：2026-12-31 每日更新新增（25則） */
+  {"cat": "play", "area": "高雄・鹽埕", "title": "2027高雄冬日遊樂園 小小兵主題 1/23登場", "price": "費用官方未公布", "start": "2027-01-23", "period": "2027/1/23–2/14", "place": "愛河灣與高雄港16–18號碼頭", "point": "今年主題是小小兵，春節整段都在展期裡；開放時間與票價官方公布後再更新，出發前看官方公告。", "src": "街巷電台高雄1月活動整理", "url": "https://jiexiangradio.com/kaohsiung/events/kaohsiung-events-202701/", "end": "2027-02-14", "lat": 22.62, "lng": 120.29, "approxLoc": true, "noPostDate": true},
+  {"cat": "buy", "area": "高雄・三民", "title": "三鳳中街年貨大街 1/23–2/4", "price": "自由逛・消費另計", "start": "2027-01-23", "period": "2027/1/23–2/4", "place": "三鳳中街（三民區）", "point": "跟冬日遊樂園同一天開始，可排同一天；怕擠就挑1/23那週平日辦年貨。", "src": "街巷電台高雄1月活動整理", "url": "https://jiexiangradio.com/kaohsiung/events/kaohsiung-events-202701/", "end": "2027-02-04", "lat": 22.64, "lng": 120.29, "approxLoc": true, "noPostDate": true},
+  {"cat": "play", "area": "高雄・鳳山", "title": "衛武營 維也納愛樂新年音樂會全球衛星直播", "price": "自由入場", "start": "2027-01-01", "period": "2027/1/1 16:00暖場、18:00直播", "place": "衛武營國家藝術文化中心戶外劇場（三多一路1號）", "point": "元旦傍晚免費在戶外聽維也納愛樂新年音樂會直播，提早到場卡位。", "src": "街巷電台高雄1月活動整理", "url": "https://jiexiangradio.com/kaohsiung/events/kaohsiung-events-202701/", "end": "2027-01-01", "lat": 22.62, "lng": 120.34, "approxLoc": true, "noPostDate": true},
+  {"cat": "play", "area": "高雄・苓雅", "title": "高雄元旦升旗 免費領羊年紀念一卡通5,000張", "price": "免費", "start": "2027-01-01", "period": "2027/1/1 06:00發號碼牌、07:00典禮", "place": "高雄市文化中心圓形廣場", "point": "限量5,000張羊年一卡通，06:00在卡啡那文化探索館旁領號碼牌，08:15與09:00分兩梯兌換，逾時不兌換。", "src": "街巷電台高雄1月活動整理", "url": "https://jiexiangradio.com/kaohsiung/events/kaohsiung-events-202701/", "end": "2027-01-01", "lat": 22.627, "lng": 120.317, "approxLoc": true, "noPostDate": true},
+  {"cat": "play", "area": "高雄・鹽埕", "title": "駁二邊緣人市集 你丟我撿 1/9–1/10", "price": "免費參觀・消費另計", "start": "2027-01-09", "period": "2027/1/9–1/10 14:00–20:00", "place": "駁二藝術特區大勇區藝術廣場", "point": "週末市集，戶外遇雨可能取消，出發前看主辦粉專。", "src": "活動彙整・高雄免費活動", "url": "https://event.aire.tw/kaohsiung/free", "end": "2027-01-10", "lat": 22.62, "lng": 120.282, "approxLoc": true, "noPostDate": true},
+  {"cat": "buy", "area": "高雄・左營", "title": "屈臣氏福氣擲達車快閃漢神巨蛋 擲筊拿38元折價券", "price": "免費參加", "start": "2027-01-23", "period": "2027/1/23–1/24 11:30–19:30", "place": "漢神巨蛋購物廣場", "point": "大螢幕擲筊挑戰完成送籤詩與38元折價券，集滿8章換限量贈品，還有機會帶走獨家行李箱。", "src": "屈臣氏2027嘉年華報導", "url": "https://kirakacha.com.tw/article/2026-watsons-2027-carnival-lucky-bags-promotions-0128", "end": "2027-01-24", "lat": 22.669, "lng": 120.302, "approxLoc": true, "noPostDate": true},
+  {"cat": "hot", "area": "高雄・左營", "title": "鴨點棧烤鴨港點專賣華夏店新開幕 300坪8間包廂", "price": "價格以店家公告為準", "start": "2026-12-22", "period": "2026/12/22部落格分享・新開幕", "place": "左營區華夏路1123之1號（近高鐵左營站）", "point": "平假日排隊的烤鴨名店新分店，桌邊現片廣式片皮鴨、烤鴨握壽司，當月壽星訂包廂桌菜送壽桃；訂位07-350-3058。", "src": "美食好芃友食記", "url": "https://angelala.tw/duck-dim-sun-2026/", "lat": 22.687, "lng": 120.308, "noExpire": true, "badge": "新開幕", "phone": "07-350-3058"},
+  {"cat": "eat", "area": "全台・麥當勞APP", "title": "麥當勞APP 買早餐送薯餅、買超值全餐送小薯", "price": "免費送薯餅／小薯", "start": "2026-12-28", "period": "12/28–2027/1/3", "place": "麥當勞APP優惠券／全台門市", "point": "指定早餐套餐送薯餅、超值全餐送小薯或中杯飲品；歡樂送滿399元送大薯至1/3。", "src": "食尚玩家跨年速食優惠", "url": "https://supertaste.tvbs.com.tw/pack/363153", "end": "2027-01-03", "noPostDate": true},
+  {"cat": "eat", "area": "全台・三商炸雞", "title": "三商炸雞 炸雞桶買一送一 12塊390元", "price": "390 元", "start": "2026-12-28", "period": "即日起至2027/1/14", "place": "三商炸雞全台門市", "point": "6塊炸雞再送6塊避風塘炸雞，12塊390元平均一塊32.5元；6塊避風塘209元。", "src": "食尚玩家跨年速食優惠", "url": "https://supertaste.tvbs.com.tw/pack/363153", "end": "2027-01-14", "noPostDate": true},
+  {"cat": "eat", "area": "全台・拿坡里", "title": "拿坡里分享套餐768元起 外帶披薩買一送一490元", "price": "768 元起", "start": "2026-12-28", "period": "即日起至2027/1/27", "place": "拿坡里披薩・炸雞全台門市", "point": "4款分享套餐最低768元，B套餐大披薩+9塊炸雞外帶999元；中信ATM券香草烤雞翅買一送一90元。", "src": "食尚玩家跨年速食優惠", "url": "https://supertaste.tvbs.com.tw/pack/363153", "end": "2027-01-27", "noPostDate": true},
+  {"cat": "eat", "area": "全台・漢堡王", "title": "漢堡王 1+1自由配49元起 點心買一送一", "price": "49 元起", "start": "2026-12-28", "period": "即日起至2027/1/1", "place": "漢堡王全台門市", "point": "指定點心飲品買一送一、漢堡配薯條69元組合；白雪乳酪雙人餐原價518元特價379元至1/18。", "src": "食尚玩家跨年速食優惠", "url": "https://supertaste.tvbs.com.tw/pack/363153", "end": "2027-01-01", "noPostDate": true},
+  {"cat": "eat", "area": "全台・肯德基", "title": "肯德基399元分享桶 買6塊炸雞送6顆蛋撻", "price": "399 元", "start": "2026-12-28", "period": "即日起至2027/1/4", "place": "肯德基全台門市", "point": "經典／無骨／煙燻綠醬三款分享桶都399元含6顆原味蛋撻；外送滿800元輸入800FREE再送蛋撻禮盒。", "src": "食尚玩家跨年速食優惠", "url": "https://supertaste.tvbs.com.tw/pack/363153", "end": "2027-01-04", "noPostDate": true},
+  {"cat": "eat", "area": "全台・必勝客", "title": "必勝客聖誕跨年享樂餐 外帶買大送大799元起", "price": "799 元起", "start": "2026-12-28", "period": "跨年檔期（截止以官網為準）", "place": "必勝客全台門市", "point": "外帶買大送大、外送買大送小再附2款副食；2–3人小套餐659元起。", "src": "食尚玩家跨年速食優惠", "url": "https://supertaste.tvbs.com.tw/pack/363153", "end": "2027-01-04", "noPostDate": true},
+  {"cat": "eat", "area": "全台・達美樂", "title": "達美樂披薩指鍵陀螺盲盒套餐949元起 抽鍵盤", "price": "949 元起", "start": "2026-12-28", "period": "即日起至2027/1/11", "place": "達美樂全台門市", "point": "2個大披薩+香烤雞條15條+限量盲盒，刮刮卡有機會中Keychron鍵盤或滑鼠。", "src": "食尚玩家跨年速食優惠", "url": "https://supertaste.tvbs.com.tw/pack/363153", "end": "2027-01-11", "noPostDate": true},
+  {"cat": "eat", "area": "全台・功夫茶", "title": "功夫茶跨年限定 莓莓冰茶買一送一", "price": "買一送一", "start": "2026-12-31", "period": "12/31–2027/1/1", "place": "功夫茶全台門市", "point": "跨年元旦限定2天；莓果系列指定3款至1/31現折10元。", "src": "食尚玩家本週優惠懶人包", "url": "https://supertaste.tvbs.com.tw/pack/363152", "end": "2027-01-01", "noPostDate": true},
+  {"cat": "eat", "area": "全台・可不可", "title": "可不可 白玉紅豆烏龍歐蕾第2杯6折", "price": "第2杯6折", "start": "2026-12-28", "period": "即日起至2027/1/3", "place": "可不可熟成紅茶全台門市", "point": "本週飲品優惠，揪人一起買第2杯6折。", "src": "食尚玩家本週優惠懶人包", "url": "https://supertaste.tvbs.com.tw/pack/363152", "end": "2027-01-03", "noPostDate": true},
+  {"cat": "eat", "area": "全台・爭鮮定食8", "title": "爭鮮／定食8／肯德基必勝客 8大品牌優惠代碼", "price": "免費送小菜／抵用券", "start": "2026-12-30", "period": "2026/12/30 PTT情報・效期依券面說明", "place": "爭鮮TW APP／PK雙饗卡APP", "point": "爭鮮味噌湯代碼SEW01、定食8的50元抵用券T8W03、肯德基27333、必勝客16585等，門檻與效期依各品牌券面為準。", "src": "PTT Lifeismoney", "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798621518.A.3F8.html", "noExpire": true, "noPostDate": true},
+  {"cat": "eat", "area": "全台・foodpanda", "title": "foodpanda PRO專屬 吉野家牛丼0元自取", "price": "0 元", "start": "2026-12-16", "period": "12/16–12/31 23:59", "place": "foodpanda APP吉野家指定門市自取", "point": "PRO用戶輸入優惠碼「吉野家請你吃」，指定專區品項0元，今天最後一天。", "src": "PTT Lifeismoney", "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797396126.A.0DC.html", "end": "2026-12-31", "noPostDate": true},
+  {"cat": "buy", "area": "全台・屈臣氏", "title": "屈臣氏2027嘉年華 羊羊得意福袋688元價值逾2,500元", "price": "688 元", "start": "2026-12-23", "period": "12/23–2027/1/18", "place": "屈臣氏門市限定", "point": "福袋688元、Wasabi Bear福箱888元，各含8大好禮與5大品牌優惠券；千件指定商品加1元多1件，會員消費抽0050等值股票禮品卡至2/24。", "src": "屈臣氏2027嘉年華報導", "url": "https://kirakacha.com.tw/article/2026-watsons-2027-carnival-lucky-bags-promotions-0128", "end": "2027-01-18", "noPostDate": true},
+  {"cat": "buy", "area": "全台・全聯", "title": "全聯2027年菜早鳥 滿1,000元送50元生鮮買菜金", "price": "滿1,000元送50元", "start": "2026-10-02", "period": "早鳥至2027/1/15", "place": "全聯實體門市", "point": "福利卡友門市訂生鮮年菜單筆滿1,000元送早取兌換券，1/20前取貨換50元買菜金；生鮮預購至1/21。", "src": "2027年菜預購整理", "url": "https://orangetalksome.com/blog/lunar-new-year-dishes-preorder-2027/", "end": "2027-01-15", "noPostDate": true},
+  {"cat": "buy", "area": "全台・萬家福", "title": "萬家福（原家樂福）年菜目錄 滿900元送50元折價券", "price": "滿900元送50元", "start": "2026-12-09", "period": "12/9–2027/2/7", "place": "萬家福量販門市／線上購物", "point": "會員買目錄商品每滿900元送50元電子折價券；年菜套組1,499–3,998元、佛跳牆348元起。", "src": "2027年菜預購整理", "url": "https://orangetalksome.com/blog/lunar-new-year-dishes-preorder-2027/", "end": "2027-02-07", "noPostDate": true},
+  {"cat": "buy", "area": "全台・LINE禮物", "title": "LINE禮物送好友 指定商品滿32元折15元", "price": "滿32元折15元", "start": "2026-12-29", "period": "12/29–12/31 23:59", "place": "LINE禮物", "point": "送好友活動指定商品滿32元折15元，今天最後一天，券在優惠券滑到最底下。", "src": "PTT Lifeismoney", "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798478256.A.EBE.html", "end": "2026-12-31", "noPostDate": true},
+  {"cat": "buy", "area": "全台・Uber Eats", "title": "國泰卡友 Uber One免費會員2個月 今天最後領取", "price": "免費2個月", "start": "2026-12-24", "period": "領取期限至12/31", "place": "國泰世華活動頁／Uber Eats", "point": "領取當下不能是Uber One會員；記得先取消自動續訂，避免免費期後被扣款。", "src": "PTT Lifeismoney", "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798113452.A.3B0.html", "end": "2026-12-31", "noPostDate": true},
+  {"cat": "buy", "area": "日本・大阪", "title": "大阪阪急梅田本店2027福袋 1/3–1/4開賣", "price": "約¥3,000起", "start": "2027-01-03", "period": "2027/1/3–1/4", "place": "阪急梅田本店（大阪）", "point": "日本新年福袋，食品福袋在B1F與B2F；大丸京都與高島屋京都1/1–1/2休館，別白跑。", "src": "Fukubukuro 2027指南", "url": "https://with-japan.jp/articles/fukubukuro-2027/", "end": "2027-01-04", "lat": 34.702, "lng": 135.496, "region": "world", "regionLabel": "國外・日本大阪", "approxLoc": true, "noPostDate": true},
+  {"cat": "play", "area": "日本・東京大阪名古屋", "title": "國泰航空日本線會員折碼 CXJPNW26 每張折600元", "price": "每張折600元", "start": "2026-12-15", "period": "訂票至12/31・出發至2027/6/30", "place": "國泰航空官網（台北出發）", "point": "台北－東京成田／大阪／名古屋來回經濟艙輸入CXJPNW26折600元，須登入會員、限量840張，今天最後一天訂票。", "src": "年末機票大促比較", "url": "https://www.travelideas.tw/2026/12/EVA-STARLUX-Cathay-2026-Year-End-Flight-Deals.html", "end": "2026-12-31", "lat": 35.68, "lng": 139.69, "region": "world", "regionLabel": "國外・日本", "approxLoc": true, "noPostDate": true},
+  /* 資料段：2026-12-31 補登新增（情報15則＋爆笑新片6支＋最夯新片4支；同活動已存在者跳過不重複） */
+  {"cat": "eat", "area": "高雄・前鎮", "title": "名偵探柯南主題Café高雄夢時代 外帶2杯送紀念卡", "price": "價格以店家公告為準", "start": "2026-12-24", "end": "2027-01-03", "period": "2026/12/24–2027/1/3", "place": "統一時代百貨高雄店 B1", "point": "名偵探柯南主題 Café 期間限定，外帶 2 杯送紀念卡；飲品價格與贈品數量以店家公告為準。", "lat": 22.595, "lng": 120.307, "src": "食尚玩家", "url": "https://supertaste.tvbs.com.tw/pack/363152", "noPostDate": true},
+  {"cat": "play", "area": "高雄・前鎮", "title": "鈴鹿賽道樂園元旦加1元多1位暢遊", "price": "981 元", "unit": "/2人・加1元多1位", "was": "原價 1,960 元", "start": "2027-01-01", "end": "2027-01-01", "period": "2027/1/1 元旦限定", "place": "SKM Park 鈴鹿賽道樂園（前鎮區中山四路 100 號）", "point": "元旦加 1 元多 1 位暢遊，2 人 981 元、原價 1,960 元；適用票種與現場規則以園區公告為準。", "lat": 22.581, "lng": 120.33, "src": "工商時報", "url": "https://wantrich.chinatimes.com/news/20261215900443-420501", "noPostDate": true},
+  {"cat": "buy", "area": "高雄・前鎮", "title": "SKM Park Michael Kors限量福袋2包4,980元", "price": "4,980 元", "unit": "/2包・限量福袋", "start": "2026-12-18", "end": "2027-01-03", "period": "2026/12/18–2027/1/3", "place": "SKM Park 大道西 1 樓 Michael Kors", "point": "Michael Kors 限量福袋 2 包 4,980 元，售完為止；款式與庫存以現場公告為準。", "lat": 22.581, "lng": 120.33, "src": "工商時報", "url": "https://wantrich.chinatimes.com/news/20261215900443-420501", "noPostDate": true},
+  {"cat": "play", "region": "taiwan", "regionLabel": "台灣・台南", "area": "台南・中西", "title": "台南西市場西市趴兔市集＋河樂廣場燈節", "price": "免費", "start": "2026-12-31", "end": "2027-01-03", "period": "2026/12/31–2027/1/3", "place": "西市場／河樂廣場", "point": "跨年連假逛西市場西市趴兔市集，再順路看河樂廣場燈節，免費入場、消費另計。", "lat": 22.996, "lng": 120.195, "src": "台南跨年連假整理", "url": "https://lantis.tw/tainan-new-year-holiday-2027/", "noPostDate": true},
+  {"cat": "eat", "region": "taiwan", "regionLabel": "台灣・台南", "area": "台南・東區", "title": "龍來現代炒館2027年菜預訂95折", "price": "6,588 元起", "unit": "/6人・預訂95折", "start": "2026-12-29", "end": "2027-01-15", "period": "2026/12/29–2027/1/15 預訂", "place": "龍來現代炒館（東區中華東路三段）", "point": "2027 年菜預訂 95 折，6 人套餐 6,588 元起；菜單、取餐日期與訂金方式以店家公告為準。", "lat": 22.982, "lng": 120.227, "src": "食尚玩家", "url": "https://supertaste.tvbs.com.tw/food/363143", "noPostDate": true},
+  {"cat": "play", "region": "taiwan", "regionLabel": "台灣・屏東", "area": "屏東・車城", "title": "屏東海生館線上門票420元", "price": "420 元", "unit": "線上門票", "was": "原價 450 元", "start": "2026-11-30", "end": "2027-01-31", "period": "2026/11/30–2027/1/31", "place": "國立海洋生物博物館（車城鄉後灣）", "point": "線上門票 420 元、原價 450 元，先買好再出發；票種與入館規則以售票頁公告為準。", "lat": 22.047, "lng": 120.699, "src": "yam蕃薯藤旅遊", "url": "https://travel.yam.com/post/2470", "noPostDate": true},
+  {"cat": "play", "region": "taiwan", "regionLabel": "台灣・基隆", "area": "基隆・中正", "title": "海科館元旦2人同行1人免費", "price": "2人同行・1人免費", "start": "2027-01-01", "end": "2027-01-03", "period": "2027/1/1–1/3", "place": "國立海洋科技博物館（八斗子）", "point": "元旦連假 2 人同行 1 人免費，適合親子一起逛海科館；適用票種以館方公告為準。", "lat": 25.143, "lng": 121.802, "src": "聯合新聞網旅遊", "url": "https://travel.udn.com/travel/story/7934/9968394", "noPostDate": true},
+  {"cat": "play", "region": "taiwan", "regionLabel": "台灣・宜蘭", "area": "宜蘭・蘇澳", "title": "瓏山林蘇澳秋冬暖泉雙人湯屋1,600元/2小時", "price": "1,600 元", "unit": "/2小時・雙人湯屋", "start": "2026-12-01", "end": "2027-02-26", "period": "2026/12/1–2027/2/26 秋冬暖泉", "place": "瓏山林蘇澳冷熱泉度假飯店（蘇澳鎮中原路 301 號）", "point": "秋冬暖泉雙人湯屋 2 小時 1,600 元，冷天泡湯剛好；預約時段與方案內容以飯店公告為準。", "lat": 24.595, "lng": 121.841, "src": "瓏山林蘇澳官網", "url": "https://suao.rslhotel.com/news-detail/winter-hot-spring-retreat-2026/", "noPostDate": true},
+  {"cat": "play", "region": "taiwan", "regionLabel": "台灣・金門", "area": "金門・金城", "title": "2027金門馬拉松第20屆 競賽組1,000元", "price": "1,000 元", "unit": "競賽組", "start": "2027-01-16", "end": "2027-01-17", "period": "2027/1/16–1/17", "place": "金城田徑場", "point": "第 20 屆金門馬拉松競賽組 1,000 元；組別、報名狀態與賽事資訊以主辦公告為準。", "lat": 24.436, "lng": 118.318, "src": "2027台灣馬拉松整理", "url": "https://www.myswiss.life/blogs/pernaton-joint-health/2027-taiwan-marathon-calendar", "noPostDate": true},
+  {"cat": "buy", "region": "taiwan", "regionLabel": "台灣・台北", "area": "台北・信義", "title": "新光三越信義A11 B1改裝滿3,000元贈收納箱", "price": "滿 3,000 元贈收納箱", "start": "2026-12-30", "end": "2027-01-07", "period": "2026/12/30–2027/1/7", "place": "新光三越信義 A11 B1", "point": "A11 B1 改裝開幕，滿 3,000 元贈收納箱；贈品數量與兌換方式以百貨公告為準。", "lat": 25.036, "lng": 121.567, "src": "三立新聞", "url": "https://www.setn.com/news/1963990", "noPostDate": true},
+  {"cat": "buy", "region": "taiwan", "regionLabel": "台灣・新北", "area": "新北・板橋", "title": "板橋大遠百生日慶滿5,000元送500元", "price": "滿 5,000 元送 500 元", "start": "2027-01-01", "end": "2027-01-20", "period": "2027/1/1–1/20 生日慶", "place": "板橋大遠百", "point": "生日慶滿 5,000 元送 500 元，買大件前先看適用櫃位與回饋方式，以百貨公告為準。", "lat": 25.014, "lng": 121.467, "src": "聯合新聞網", "url": "https://udn.com/news/story/7270/9970431", "noPostDate": true},
+  {"cat": "buy", "region": "taiwan", "regionLabel": "台灣・桃園", "area": "桃園・桃園", "title": "桃園遠百滿600元抽SUZUKI輕檔車", "price": "滿 600 元抽輕檔車", "start": "2027-01-01", "end": "2027-01-31", "period": "2027/1/1–1/31", "place": "桃園遠東百貨", "point": "滿 600 元抽 SUZUKI 輕檔車，門檻不高；抽獎資格與開獎方式以百貨公告為準。", "lat": 24.993, "lng": 121.301, "src": "yam新聞", "url": "https://n.yam.com/Article/20261230358988", "noPostDate": true},
+  {"cat": "buy", "region": "taiwan", "regionLabel": "台灣・新竹", "area": "新竹・竹北", "title": "遠百竹北五週年滿5,000元抽住宿", "price": "滿 5,000 元抽住宿", "start": "2027-01-01", "end": "2027-01-20", "period": "2027/1/1–1/20 五週年慶", "place": "遠百竹北", "point": "五週年慶滿 5,000 元抽住宿；獎項內容與抽獎資格以百貨公告為準。", "lat": 24.839, "lng": 121.011, "src": "聯合新聞網", "url": "https://udn.com/news/story/7270/9970431", "noPostDate": true},
+  {"cat": "play", "region": "world", "regionLabel": "國外・日本大阪", "area": "國外・日本大阪", "title": "大阪環球影城1日券買一送一 2,457元/2張", "price": "2,457 元", "unit": "/2張・買一送一", "was": "原價 4,851 元", "start": "2027-01-01", "end": "2027-02-28", "period": "2027/1/1–2/28", "place": "日本大阪環球影城（USJ）", "point": "1 日券買一送一，2 張 2,457 元、原價 4,851 元；適用日期與購票通路以來源整理／平台公告為準。", "lat": 34.665, "lng": 135.432, "src": "旅遊資訊整理", "url": "https://www.travelideas.tw/2026/12/usj-bogo-kkday-klook-2027.html", "noPostDate": true},
+  {"cat": "buy", "region": "world", "regionLabel": "國外・日本", "area": "國外・日本", "title": "KKday日本春櫻早鳥滿5,000元折600元", "price": "滿 5,000 元折 600 元", "start": "2026-12-01", "end": "2027-01-31", "period": "2026/12/1–2027/1/31 早鳥", "place": "KKday 日本指定商品", "point": "日本春櫻早鳥滿 5,000 元折 600 元，先訂賞櫻行程較划算；適用商品與折扣碼以平台公告為準。", "lat": 35.676, "lng": 139.65, "src": "旅遊資訊整理", "url": "https://www.travelideas.tw/2026/12/2027-q1-cny-klook-kkday-promo-codes-ski-jcb-mastercard.html", "noPostDate": true},
+  {"cat": "fun", "area": "@nishanoelleandfam", "title": "@nishanoelleandfam 整丈夫前的練習回合prank", "price": "862,800 讚", "unit": "・210 則留言", "start": "2026-12-31", "noExpire": true, "period": "近 2 天貼文・2026/12/31 統計", "place": "TikTok", "point": "整丈夫前先演練一遍，練習回合就先笑場，862,800 讚衝上爆笑每日榜。", "joke": "笑點：先演練整人就笑場，正式上場前先破功。", "heat": "TikTok・@nishanoelleandfam 影片，讚＋留言＝863,010", "distLabel": "線上看", "src": "TikTok", "url": "https://www.tiktok.com/@nishanoelleandfam/video/7722899291555106062"},
+  {"cat": "fun", "area": "@houseofhighlights", "title": "@houseofhighlights Lethal crossover籃球晃倒對手", "price": "816,400 讚", "unit": "・5,141 則留言", "start": "2026-12-31", "noExpire": true, "period": "近 2 天貼文・2026/12/31 統計", "place": "TikTok", "point": "籃球 lethal crossover 一晃把對手晃倒，816,400 讚、5,141 則留言洗版。", "joke": "笑點：對手被晃到失去平衡的瞬間反應。", "heat": "TikTok・@houseofhighlights 影片，讚＋留言＝821,541", "distLabel": "線上看", "src": "TikTok", "url": "https://www.tiktok.com/@houseofhighlights/video/7723746391725542670"},
+  {"cat": "fun", "area": "Miguel Maestre", "title": "Miguel Maestre 聖誕走廊喜劇短劇", "price": "170,000 讚", "unit": "・620 則留言", "start": "2026-12-31", "noExpire": true, "period": "近 2 天貼文・2026/12/31 統計", "place": "Instagram", "point": "聖誕走廊喜劇短劇，170,000 讚、620 則留言，節慶搞笑短片代表作。", "joke": "笑點：走廊相遇的聖誕喜劇節奏與反轉。", "heat": "Instagram・Miguel Maestre 影片，讚＋留言＝170,620", "distLabel": "線上看", "src": "Instagram", "url": "https://www.instagram.com/reel/DhZ4lNxRh50/"},
+  {"cat": "fun", "area": "Mamta Mukherjee", "title": "Mamta Mukherjee That one clumsy girl出門必出包", "price": "67,000 讚", "unit": "・550 則留言", "start": "2026-12-30", "noExpire": true, "period": "貼文日期 2026/12/30", "place": "Instagram", "point": "That one clumsy girl 出門必出包，12/30 發布衝上 67,000 讚。", "joke": "笑點：出門必出包的連環衰事，越想優雅越狼狽。", "heat": "Instagram・Mamta Mukherjee 2026/12/30 影片，讚＋留言＝67,550", "distLabel": "線上看", "src": "Instagram", "url": "https://www.instagram.com/reel/DhijPuyhxB-/"},
+  {"cat": "fun", "area": "Shivani", "title": "Shivani 雙馬尾禿頭濾鏡自拍", "price": "49,000 讚", "unit": "・6,100 則留言", "start": "2026-12-30", "noExpire": true, "period": "貼文日期 2026/12/30", "place": "Instagram", "point": "雙馬尾禿頭濾鏡自拍，49,000 讚、6,100 則留言，留言數高到誇張。", "joke": "笑點：雙馬尾配禿頭濾鏡的強烈反差。", "heat": "Instagram・Shivani 2026/12/30 影片，讚＋留言＝55,100", "distLabel": "線上看", "src": "Instagram", "url": "https://www.instagram.com/reel/Dhk6fFjyAEo/"},
+  {"cat": "fun", "area": "Chris Taylor", "title": "Chris Taylor I haven't done much this year調飲翻車", "price": "28,000 讚", "unit": "・260 則留言", "start": "2026-12-31", "noExpire": true, "period": "貼文日期 2026/12/31", "place": "Instagram", "point": "I haven't done much this year 調飲翻車，12/31 發布 28,000 讚，年末自嘲剛剛好。", "joke": "笑點：嘴上說今年沒做什麼，手上調飲先翻車。", "heat": "Instagram・Chris Taylor 2026/12/31 影片，讚＋留言＝28,260", "distLabel": "線上看", "src": "Instagram", "url": "https://www.instagram.com/reel/DhlWp2EBJas/"},
+  {"cat": "trend", "area": "澳洲牧羊犬拉橘貓", "title": "澳洲牧羊犬拉橘貓雪地雪橇", "price": "170,000 讚", "unit": "・1,900 則留言", "start": "2026-12-31", "noExpire": true, "period": "近 2 天貼文・2026/12/31 統計", "place": "Instagram", "point": "澳洲牧羊犬拉著橘貓在雪地坐雪橇，170,000 讚、1,900 則留言，寵物最夯代表。", "heat": "Instagram・澳洲牧羊犬拉橘貓雪地雪橇影片，讚＋留言＝171,900", "distLabel": "線上看", "src": "Instagram", "url": "https://www.instagram.com/reel/DhbSfA_iBaw/"},
+  {"cat": "trend", "area": "Pubity", "title": "Pubity 大狗不敢趕小貓自己換小床", "price": "95,000 讚", "unit": "・1,300 則留言", "start": "2026-12-31", "noExpire": true, "period": "貼文日期 2026/12/31", "place": "Instagram", "point": "大狗不敢趕小貓，自己默默換去睡小床，12/31 發布 95,000 讚。", "heat": "Instagram・Pubity 2026/12/31 影片，讚＋留言＝96,300", "distLabel": "線上看", "src": "Instagram", "url": "https://www.instagram.com/reel/DhlTQKoPnEV/"},
+  {"cat": "trend", "area": "Onat", "title": "Onat 冰淇淋店櫃檯視角日常", "price": "60,000 讚", "unit": "・460 則留言", "start": "2026-12-31", "noExpire": true, "period": "近 2 天貼文・2026/12/31 統計", "place": "Instagram", "point": "冰淇淋店櫃檯視角日常，60,000 讚、460 則留言，看店員視角超療癒。", "heat": "Instagram・Onat 影片，讚＋留言＝60,460", "distLabel": "線上看", "src": "Instagram", "url": "https://www.instagram.com/reel/DhXZtfGIk7C/"},
+  {"cat": "trend", "area": "TPBL", "title": "TPBL球場鏡頭拍到憲兵儀隊", "price": "14,000 讚", "unit": "・120 則留言", "start": "2026-12-30", "noExpire": true, "period": "貼文日期 2026/12/30", "place": "Instagram", "point": "TPBL 球場鏡頭拍到憲兵儀隊，12/30 發布 14,000 讚，球場意外亮點。", "heat": "Instagram・TPBL 2026/12/30 影片，讚＋留言＝14,120", "distLabel": "線上看", "src": "Instagram", "url": "https://www.instagram.com/reel/Dhk3UVKBs3F/"}
 ];
 
 /* JS段01：日期、去重、縣市歸屬與資料完整度防呆 */
@@ -2979,10 +3035,25 @@ DEALS.forEach(function (d, i) {
 });
 /* 爆笑影片三榜：每日（近2天）／每週（近7天）／每月（近30天），每榜 1–20 名，ranks 存名次 */
 var FUN_PERIODS = {
-  day:   { label: "每日統計", range: "近 2 天貼文 12/29–12/30" },
-  week:  { label: "每週統計", range: "近 7 天貼文 12/23–12/30" },
-  month: { label: "每月統計", range: "近 30 天貼文 11/30–12/30" }
+  day:   { label: "每日統計", range: "近 2 天貼文 12/30–12/31" },
+  week:  { label: "每週統計", range: "近 7 天貼文 12/24–12/31" },
+  month: { label: "每月統計", range: "近 30 天貼文 11/30–12/31" }
 };
+/* 影片三榜自動重排（2026/12/31 統計）：依貼文日期落入每日／每週／每月範圍，再依讚＋留言排序取前 20 名；
+   資料裡舊的 ranks／trendRanks 只作紀錄，實際名次以這裡重算為準，避免手寫名次與日期範圍對不起來。 */
+(function rerankVideoBoards() {
+  var windows = { day: "2026-12-30", week: "2026-12-24", month: "2026-11-30" };
+  ["fun", "trend"].forEach(function (cat) {
+    var pool = DEALS.filter(function (d) { return d.cat === cat; });
+    pool.forEach(function (d) { if (cat === "fun") d.ranks = { day: 0, week: 0, month: 0 }; else d.trendRanks = { day: 0, week: 0, month: 0 }; });
+    Object.keys(windows).forEach(function (period) {
+      pool.filter(function (d) { return d.start >= windows[period] && d.start <= "2026-12-31"; })
+        .sort(function (a, b) { return (b.heatScore - a.heatScore) || (a.start < b.start ? 1 : -1); })
+        .slice(0, 20)
+        .forEach(function (d, i) { (cat === "fun" ? d.ranks : d.trendRanks)[period] = i + 1; });
+    });
+  });
+})();
 function funRankOf(d, period) { return (d.ranks && d.ranks[period]) || 0; }
 function funRankText(d) {
   var parts = [];
@@ -2991,9 +3062,9 @@ function funRankText(d) {
   });
   return parts.join("・");
 }
-/* 最夯影片三榜（只收非搞笑：音樂／舞蹈／劇情／寵物／偶像／新聞等，2026-12-30 統計，依讚＋留言排序，每榜 1–20 名）：
+/* 最夯影片三榜（只收非搞笑：音樂／舞蹈／劇情／寵物／偶像／新聞等，2026-12-31 統計，依讚＋留言排序，每週／每月榜 1–20 名）：
    與爆笑榜零重複——同一支影片只出現在一邊，爆笑的歸爆笑、最夯不收搞笑，兩邊 URL 無交集（已驗證）。
-   爆笑榜只收真的好笑（喜劇／搞笑短劇／整人反轉／綜藝笑點／搞笑創作者），依讚＋留言×10 加權排序，笑到留言優先。 */
+   爆笑榜只收真的好笑（喜劇／搞笑短劇／整人反轉／綜藝笑點／搞笑創作者），依讚＋留言排序。 */
 function isVideo(d) { return d.cat === "fun" || d.cat === "trend"; }
 function trendRankOf(d, period) { return (d.trendRanks && d.trendRanks[period]) || 0; }
 function trendRankText(d) {
@@ -3029,13 +3100,14 @@ function catCount(id) { return live.filter(function (d) { return d.cat === id; }
 var expiredCount = DEALS.length - live.length;
 var funBoardN = live.filter(function (d) { return d.cat === "fun" && funRankOf(d, "day"); }).length;
 var trendBoardN = live.filter(function (d) { return d.cat === "trend" && trendRankOf(d, "day"); }).length;
+function boardN(cat, period) { return live.filter(function (d) { return d.cat === cat && (cat === "trend" ? trendRankOf(d, period) : funRankOf(d, period)); }).length; }
 document.getElementById("summaryLine").innerHTML =
-  "每日統計（查核日 <b>2026/12/30</b>）・全站目前有效共 <b>" + live.length + "</b> 則" +
+  "每日統計（查核日 <b>2026/12/31</b>）・全站目前有效共 <b>" + live.length + "</b> 則" +
   (expiredCount ? "（已到期 " + expiredCount + " 則自動隱藏）" : "") + "｜吃喝" + catCount("eat") +
   " 玩樂" + catCount("play") + " 買" + catCount("buy") + " 餐廳" + catCount("hot") +
   " 景點" + catCount("spot") + " 爆笑榜" + funBoardN + " 最夯榜" + trendBoardN;
 document.getElementById("summaryBody").innerHTML =
-  '<span class="stat">資料查核日期 <b>2026/12/30</b>・每日統計</span>' +
+  '<span class="stat">資料查核日期 <b>2026/12/31</b>・每日統計</span>' +
   '<span class="stat">全站目前有效情報 <b>' + live.length + '</b> 則（下方篩選數字依目前地區／分類／搜尋即時重算）</span>' +
   '<span class="stat urgent">3 天內到期或開始 <b>' + urgent.length + '</b> 則，先下手</span>' +
   '<span class="stat">高雄在地 <b>' + live.filter(function (d) { return d.region === "kaohsiung"; }).length + '</b> 則</span>' +
@@ -3046,8 +3118,8 @@ document.getElementById("summaryBody").innerHTML =
   '<span class="stat">買的用的 <b>' + catCount("buy") + '</b></span>' +
   '<span class="stat urgent">爆棚餐廳 <b>' + catCount("hot") + '</b> 家</span>' +
   '<span class="stat">爆棚景點 <b>' + catCount("spot") + '</b> 處</span>' +
-  '<span class="stat urgent">爆笑影片三榜（只收真的好笑）每日／每週／每月各 <b>' + funBoardN + '</b> 支</span>' +
-  '<span class="stat urgent">最夯影片三榜（非搞笑、與爆笑零重複）每日／每週／每月各 <b>' + trendBoardN + '</b> 支</span>' +
+  '<span class="stat urgent">爆笑影片三榜（只收真的好笑）每日 <b>' + funBoardN + '</b> 支／每週 <b>' + boardN("fun", "week") + '</b> 支／每月 <b>' + boardN("fun", "month") + '</b> 支</span>' +
+  '<span class="stat urgent">最夯影片三榜（非搞笑、與爆笑零重複）每日 <b>' + trendBoardN + '</b> 支／每週 <b>' + boardN("trend", "week") + '</b> 支／每月 <b>' + boardN("trend", "month") + '</b> 支</span>' +
   '<span class="stat">興趣快篩：吃到飽／親子／免費／市集年貨</span>' +
   '<span class="stat">附近3公里一鍵看＋卡片一鍵導航</span>' +
   '<span class="stat">找最便宜：打字／拍照比價五平台</span>';
@@ -3446,7 +3518,7 @@ function cardHtml(d, idx) {
        (d.unit ? ' <span class="unit">' + esc(d.unit) + "</span>" : "") +
        (d.was ? '<span class="was">' + esc(d.was) + "</span>" : "") + "</div>";
   var postDay = d.postDate || (((d.cat === "hot" || d.cat === "spot") && !d.noPostDate) ? d.start : "");
-  var postDate = postDay ? '<span><b>貼文日期</b>　' + postDay.replace(/-/g, "/") + '（最近一個月內：2026/11/30–12/30 查核）</span>' : "";
+  var postDate = postDay ? '<span><b>貼文日期</b>　' + postDay.replace(/-/g, "/") + '（最近一個月內：2026/11/30–12/31 查核）</span>' : "";
   if (isVideo(d)) {
     h += '<div class="meta"><span><b>創作者</b>　' + esc(d.area) + '</span>' +
          "<span><b>平台</b>　" + esc(d.place) + "（線上看・不分地區）</span>" +
@@ -3771,7 +3843,8 @@ var LANDMARKS = [
   { group: "國外城市", name: "釜山", lat: 35.180, lng: 129.076 },
   { group: "國外城市", name: "曼谷", lat: 13.756, lng: 100.502 },
   { group: "國外城市", name: "香港", lat: 22.319, lng: 114.169 },
-  { group: "國外城市", name: "新加坡", lat: 1.352, lng: 103.820 }
+  { group: "國外城市", name: "新加坡", lat: 1.352, lng: 103.820 },
+
 ];
 var locStatus = document.getElementById("locStatus");
 var pendingRadius = 0; /* 先按附近3公里、定位完成後自動套用，避免按了沒反應 */
@@ -4070,6 +4143,6 @@ updatePriceLinks();
 
 render();
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
 </html>
