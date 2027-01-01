@@ -540,6 +540,50 @@ JS段04：搜尋輸入與排行榜頁籤（影片三榜＋爆棚每週／每月�
     #chips .chip .n{background:rgba(125,211,252,.18)}
     .card{box-shadow:0 10px 26px rgba(0,0,0,.35)}
   }
+
+  /* CSS段07：電腦版寬版排版（2027-01-01，只影響 >=1024px，手機版完全不動）
+     根因：舊版 >=760px 把整包篩選列 .toolbar 設 sticky top:0，篩選區本身高達半屏，
+     捲動時整塊黏在上方看起來像頁面卡死；電腦版改回 static 跟著頁面捲走。
+     容器由 1080px 放寬到 1360px，卡片 3 欄、超寬螢幕 4 欄，分類格多欄，
+     所有欄位 minmax(0,1fr)＋min-width:0 防止標題／價格被裁切或撐出橫向捲軸。 */
+  @media(min-width:1024px){
+    html,body{overflow-x:clip}
+    .wrap{max-width:1360px;padding-left:24px;padding-right:24px}
+    .hero-inner,.hero .head{max-width:1360px}
+    .hero-inner{padding-left:24px;padding-right:24px}
+    .hero img.hero-group{width:min(1312px,calc(100% - 48px))}
+    .hero .sub{max-width:1100px}
+    /* 篩選列不再黏住：電腦版高度大，黏住會佔半屏造成卡死感 */
+    .toolbar{position:static}
+    /* 分類格：1024px 起 4 欄，文字可換行不裁切 */
+    #chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+    #chips .chip{min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
+    #chips .chip[data-cat="bargain"]{white-space:normal}
+    .chips .chip{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+    /* 卡片格：3 欄等寬，欄寬不足時文字換行而非溢出 */
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .best-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .card,.best-card{min-width:0;max-width:100%}
+    .card h2,.card h3,.best-card h3,.card p,.card .meta,.card .point{overflow-wrap:anywhere;word-break:break-word}
+    .card .price{overflow-wrap:anywhere}
+    .tags .tag{max-width:100%;overflow-wrap:anywhere}
+    .actions .btn{max-width:100%;white-space:normal;text-align:center;justify-content:center;overflow-wrap:anywhere}
+    /* 收合列標題電腦版完整顯示不省略（寬度夠，不必裁） */
+    .collapsed-row .collapsed-title{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+    .collapsed-row .collapsed-price{white-space:normal;overflow:visible;text-overflow:clip;max-width:40%}
+    /* 表單與下拉不撐破容器 */
+    .region-row select,.sortbar select,.search input,.loc-row select,.loc-row input,.pf-row input[type="text"]{max-width:100%;min-width:0}
+    .sortbar select{flex:1 1 320px}
+    .summary .stat{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+    .funtab small{white-space:normal}
+    img,select,input,button{max-width:100%}
+  }
+  /* 超寬螢幕：卡片 4 欄、分類 6 欄，容器維持 1360px 置中不無限拉長 */
+  @media(min-width:1440px){
+    .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .best-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    #chips{grid-template-columns:repeat(6,minmax(0,1fr))}
+  }
 </style>
 <link rel="manifest" href="manifest.json">
 </head>
