@@ -66,7 +66,7 @@ JS段04：搜尋輸入與排行榜頁籤（影片三榜＋爆棚每週／每月�
 維護方法：改資料找資料段，改外觀找CSS段，改按鈕行為找JS段；改完逐一實測分類、地區（高雄／全台灣／全台通用／各縣市／國外／全部地區逐一切換，確認分類數字跟著變、且選中地區數字＝選中分類數字＝結果列共幾則；機票／旅團只在國外／全部地區出現，國內隱藏，正在看機票／旅團切回國內自動跳回全部）、排序、搜尋（數字跟著搜尋變）、收合（今日最殺整區預設收合、點「展開今日最殺」才打開，情報列表整區預設打開、上下都有收合鈕，下方收合後捲回標題列，列表收合中按篩選或看這張卡會自動展開；逐卡收合：每張情報卡與今日最殺每則底部都有「看完了，收合這張」，只收那張變一行標題、下一張接上來，點一行標題展開，收藏／排序／載入更多後收合狀態保留，換分類／地區／搜尋全部重新展開，收藏與篩選數字不受影響）、影片頁籤、爆棚餐廳／景點頁籤（只留每週近7天／每月近30天、預設週榜、各地區取前20名名次1..20連續不跳號、地區切換依該地區重新排名、排序鎖定讚＋留言不被預設排序打亂，逐一切換確認頁籤數字＝分類數字＝結果列、逐卡收合只收那張且收合行留名次）、複製、收藏與複製收藏清單、抽籤、今日最殺看這張卡、GPS、附近3公里、興趣標籤、導航、高雄找便宜（五類先收合、點哪類展開哪類再點收合、標題與則數永遠看得到、五類則數加總＝分類數字＝結果列共幾則、只收高雄商店＋網路商店外縣市專屬不列入、類內省最多在前、逐卡收合保留、好市多／家樂福／各大門市導航到高雄門市）與進階區比價工具。資料防呆：日期異常或缺欄位的卡會自動隱藏並在主控台警告，不會整頁崩潰；頁面跨午夜會自動重新載入。
 搜尋平台清單（每日更新必掃，查不到標未查到、不編造）：PTT（Lifeismoney／Kaohsiung等看板）、Dcard（美食／旅遊板）、FB在地社團與粉專、IG／Threads、小紅書（登入牆擋住就標未查到、不登入）、TikTok、YouTube Shorts、Google地圖熱門（評分／評論數不當讚數灌排名）、WalkerLand窩客島、GOMAJI、Klook／KKday、百貨公司官網與檔期、量販／超商／藥妝／3C的DM與官網（好市多／家樂福萬家福／全聯／大全聯／7-ELEVEN／全家／萊爾富／OKmart／屈臣氏／康是美／寶雅／全國電子／燦坤）、蝦皮商城、航空公司與旅行社（機票含稅來回總價＋日期、旅團團費天數出發日）、縣市政府觀光局與活動彙整、食尚玩家與新聞媒體。每日更新紀錄（頁尾details）必須列出當天實際掃了哪些平台、沒掃哪些、新增／移除幾則、各區與各通路則數，數字要能跟頁面對起來。
 配額（下限，2027-01-01 Ching同意再加50%，凌晨慢慢做完、不要偷懶）：六都各78+／桃園新竹台南59+／其他縣市30+／離島17+／國外156+；高雄找便宜好市多90+／各大門市90+／各大百貨105+（高雄七家每家15+）／家樂福30+／蝦皮30+；爆棚餐廳與爆棚景點「每縣市」資料池各60+且週榜月榜入榜資格各30+取前20名（依讚＋留言排序、真實貼文日期／連結，讚數未查到不入排名），澎湖金門馬祖同樣逐縣市補；國外日本為主＋韓國＋東南亞＋歐洲＋其他國家，香港／澳門／中國大陸一律不收（機票旅團目的地與轉機皆避開）；機票／旅團各59+、分日本／韓國／東南亞／歐洲／其他國家五區且歐洲與其他不得為0、以高雄出發為主高雄小港KHH至少七成、每則標depart出發地、桃園／台北降後；爆笑／最夯影片每日／每週／每月各20支且零重複；地區下拉分縣市（高雄預設／全台灣／全台通用／各縣市／國外／全部地區），不分大區（南部會被高雄吃掉）。湊不到就明寫實際則數與未查到，不灌水、不重複收同店同活動；每日更新紀錄要列每縣市爆棚餐廳／景點池／週／月實際則數。
-收合／聯動規則（改版不得破壞）：今日最殺與每日統計、比價、定位、進階區預設收合；情報列表預設打開、上下都有收合鈕；高雄找便宜五類先收合、點哪類展開哪類、標題與則數永遠看得到、五類加總＝分類數字＝結果列；機票／旅團比照分日本／韓國／東南亞／歐洲／其他國家五區收合（destGroupOf 依 area＋regionLabel 判斷目的地、找不到才看 title＋place，都對不到歸其他國家；一次只開一區、點開只看該區、再點收合，標題留則數，五區加總＝分類數字＝結果列，區內推薦／到期排序高雄出發在前）；逐卡收合只收那張、換篩選全部重新展開、收藏與數字不受影響。所有數字（地區下拉／分類／興趣／通路／爆棚頁籤）一律用countPreview()+matchesWith()依目前其他篩選即時重算，禁止寫死總數；爆棚分類數字＝目前週／月榜則數；機票／旅團只在國外／全部地區出現，切回國內自動跳回全部；排序鎖定榜單名次不被預設排序打亂。
+收合／聯動規則（改版不得破壞）：今日最殺與每日統計、比價、定位、進階區預設收合；情報列表預設打開、上下都有收合鈕；高雄找便宜五類先收合、點哪類展開哪類、標題與則數永遠看得到、五類加總＝分類數字＝結果列；機票／旅團比照分日本／韓國／東南亞／歐洲／其他國家五區收合（destGroupOf 依 area＋regionLabel 判斷目的地、找不到才看 title＋place，都對不到歸其他國家；一次只開一區、點開只看該區、再點收合，標題留則數，五區加總＝分類數字＝結果列，區內推薦／到期排序高雄出發在前）；逐卡收合只收那張、換篩選全部重新展開、收藏與數字不受影響。所有數字（地區下拉／分類／興趣／通路／爆棚頁籤）一律用countPreview()+matchesWith()依目前其他篩選即時重算，禁止寫死總數；爆棚分類數字＝目前週／月榜則數；機票／旅團只在國外／全部地區出現，切回國內自動跳回全部；預設排序為最新優先（發布／查核日期新到舊，爆棚榜與影片榜維持讚數／榜單名次，推薦／熱度／到期／價格／距離選項保留）；排序鎖定榜單名次不被預設排序打亂。
 區塊規則：CSS／HTML／資料／JS每段300行以下、中文區塊註解標題、程式碼地圖同步更新行號與行數；新增資料開新資料段，不要把舊段塞爆；函式單一職責、狀態集中在state、篩選唯一真相matchesWith()，給Gemini／GPT／Claude三劍客審時先看本段地圖再逐段看。
 驗收標準：每個按鈕點了要有明顯反應（pressed狀態、結果列筆數、狀態文字、捲到結果或開啟正確連結）；必填未填要有提示；連點不應重複開窗或狀態錯亂。
 -->
@@ -611,7 +611,8 @@ JS段04：搜尋輸入與排行榜頁籤（影片三榜＋爆棚每週／每月�
     <p class="loc-status" id="locStatus" aria-live="polite">尚未設定位置——定位或選一個地點，附近情報馬上排給你。</p>
     <div class="loc-row" role="group" aria-label="排序與半徑">
       <span class="loc-label">排序</span>
-      <button type="button" class="chip sm" id="sortRecommend" aria-pressed="true">推薦排序</button>
+      <button type="button" class="chip sm" id="sortNewest" aria-pressed="true">最新優先</button>
+      <button type="button" class="chip sm" id="sortRecommend" aria-pressed="false">推薦排序</button>
       <button type="button" class="chip sm" id="sortExpiry" aria-pressed="false">依到期先後</button>
       <button type="button" class="chip sm" id="sortHeat" aria-pressed="false">依熱度高→低</button>
       <button type="button" class="chip sm" id="sortPrice" aria-pressed="false">依價格低→高</button>
@@ -656,7 +657,8 @@ JS段04：搜尋輸入與排行榜頁籤（影片三榜＋爆棚每週／每月�
     <div class="sortbar">
       <label for="sortSel">排序方式</label>
       <select id="sortSel" aria-label="排序方式">
-        <option value="recommend" selected>推薦排序（熱度＋快到期＋高雄優先）</option>
+        <option value="newest" selected>最新優先（發布／查核日期新到舊）</option>
+        <option value="recommend">推薦排序（熱度＋快到期＋高雄優先）</option>
         <option value="heat">熱度高到低（讚＋留言）</option>
         <option value="dist">距離近到遠（需先選位置）</option>
         <option value="expiry">到期日近到遠</option>
@@ -4855,6 +4857,39 @@ var HOT_PERIODS = {
 var HOT_WINDOWS = { week: "2026-12-25", month: "2026-12-01" };
 function isHotSpot(d) { return d.cat === "hot" || d.cat === "spot"; }
 function postDayOf(d) { return d.postDate || (!d.noPostDate ? d.start : ""); }
+/* 最新優先日期：優先用發布／貼文／查核日期；沒有就用開始日，未來活動不冒充未來發布（上限今天）。
+   每日更新若有 postDate／publishedAt／checkedAt／updatedAt 欄位會直接採用。 */
+function newestDayOf(d) {
+  if (d._newestDay) return d._newestDay;
+  var todayIso = TODAY.getFullYear() + "-" + String(TODAY.getMonth() + 1).padStart(2, "0") + "-" + String(TODAY.getDate()).padStart(2, "0");
+  var days = [];
+  function add(y, m, day) {
+    y = +y; m = +m; day = +day;
+    if (!y || m < 1 || m > 12 || day < 1 || day > 31) return;
+    var iso = y + "-" + String(m).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+    if (iso <= todayIso) days.push(iso);
+  }
+  [d.postDate, d.publishedAt, d.checkedAt, d.updatedAt].forEach(function (v) {
+    var m = String(v || "").match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+    if (m) add(m[1], m[2], m[3]);
+  });
+  var text = [d.badge, d.period, d.heat].join(" ");
+  var re = /(?:查核|貼文日期|發布日期|更新日期)\s*(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/g, m;
+  while ((m = re.exec(text))) add(m[1], m[2], m[3]);
+  re = /(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})\s*(?:貼文|影片|查核)/g;
+  while ((m = re.exec(text))) add(m[1], m[2], m[3]);
+  re = /(?:^|[^0-9])(\d{1,2})\/(\d{1,2})\s*(?:貼文|影片|查核|社群爆紅|社群熱議)/g;
+  while ((m = re.exec(text))) {
+    var y = TODAY.getFullYear();
+    var iso = y + "-" + String(+m[1]).padStart(2, "0") + "-" + String(+m[2]).padStart(2, "0");
+    if (iso > todayIso) y -= 1;
+    add(y, m[1], m[2]);
+  }
+  if (d.start) days.push(d.start > todayIso ? todayIso : d.start);
+  days.sort();
+  d._newestDay = days.length ? days[days.length - 1] : "";
+  return d._newestDay;
+}
 function hotPeriodOf(period) { return period === "month" ? "month" : "week"; }
 function hotRegionLabel(regionId) {
   var labels = { all: "全區", taiwan: "全台灣", common: "全台通用", world: "國外" }; /* 縣市 id 本身就是縣市名，直接顯示 */
@@ -5037,7 +5072,7 @@ function updateAdvancedLabel() {
   var active = [];
   if (state.interest !== "all") active.push("興趣：" + interestName(state.interest));
   if (state.channel !== "all") active.push("通路：" + state.channel);
-  if (state.sort !== "recommend") active.push("排序：" + { heat: "熱度", dist: "距離", expiry: "到期", price: "價格" }[state.sort]);
+  if (state.sort !== "newest") active.push("排序：" + { recommend: "推薦", heat: "熱度", dist: "距離", expiry: "到期", price: "價格" }[state.sort]);
   btn.textContent = "進階篩選與說明" + (active.length ? "（" + active.join("・") + "）" : "") + " ▾";
 }
 /* 今日最殺／抽籤／收藏到期提醒（狀態與篩選函式在後段定義，呼叫時已就緒） */
@@ -5165,7 +5200,7 @@ function updateFavReminder() {
   box.hidden = false;
 }
 /* JS段03：全域狀態、地區下拉、分類與興趣快篩 */
-var state = { cat: "all", region: "高雄", q: "", loc: null, radius: 0, sort: "recommend", favOnly: false, funPeriod: "day", hotPeriod: "week", interest: "all", channel: "all" };
+var state = { cat: "all", region: "高雄", q: "", loc: null, radius: 0, sort: "newest", favOnly: false, funPeriod: "day", hotPeriod: "week", interest: "all", channel: "all" };
 var favs = {}; /* 收藏只記在這次開啟的頁面裡（不寫入裝置儲存） */
 /* 機票／旅團目的地分五區（比照高雄找便宜五類收合，2027/1/1 新增）：
    日本／韓國／東南亞／歐洲／其他國家，五區先收合、標題留則數，點開只看該區（一次開一區）、再點收合；
@@ -5639,9 +5674,20 @@ function sortList(list) {
     if (state.cat === "hot" || state.cat === "spot")
       return hotRankOf(a, state.hotPeriod) - hotRankOf(b, state.hotPeriod); /* 爆棚榜鎖定讚＋留言名次 1→20，地區／預設排序都打不亂 */
     if (a.expired !== b.expired) return a.expired ? 1 : -1; /* 過期沉底 */
-    if (isVideo(a) && isVideo(b)) {
+    if (isVideo(a) && isVideo(b) && state.sort !== "newest") {
       if (state.cat === "fun" || state.cat === "trend") return boardRankOf(a, state.funPeriod) - boardRankOf(b, state.funPeriod); /* 照榜單名次 1→20 */
       return b.heatScore - a.heatScore;
+    }
+    if (state.sort === "newest") {
+      if (state.cat === "fun" || state.cat === "trend") return boardRankOf(a, state.funPeriod) - boardRankOf(b, state.funPeriod); /* 影片榜維持名次 */
+      var na = newestDayOf(a), nb = newestDayOf(b);
+      if (na !== nb) return na < nb ? 1 : -1; /* 發布／查核日期新到舊 */
+      if ((state.cat === "flight" || state.cat === "tour") && departRank(a) !== departRank(b)) return departRank(a) - departRank(b); /* 同日高雄出發在前 */
+      if (state.cat === "bargain" && b.saveValue !== a.saveValue) return b.saveValue - a.saveValue; /* 同日省最多在前 */
+      if (a.urgent !== b.urgent) return a.urgent ? -1 : 1;
+      if (b.heatScore !== a.heatScore) return b.heatScore - a.heatScore;
+      if (a.daysLeft !== b.daysLeft) return a.daysLeft - b.daysLeft;
+      return a._id - b._id;
     }
     if (state.cat === "bargain" && state.sort === "recommend") {
       if ((a.ksRank || 0) !== (b.ksRank || 0)) return (a.ksRank || 0) - (b.ksRank || 0); /* 高雄門市／高雄可買在前，外縣市降到後面 */
@@ -5706,7 +5752,7 @@ function clearFilters() {
   chipsEl.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.cat === "all" ? "true" : "false"); });
   interestChipsEl.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.interest === "all" ? "true" : "false"); });
   radiusChips.querySelectorAll(".chip").forEach(function (x, i) { x.setAttribute("aria-pressed", i === 0 ? "true" : "false"); });
-  setSort("recommend");
+  setSort("newest");
   render();
 }
 function render() {
@@ -5771,11 +5817,12 @@ function render() {
   var videoInList = list.filter(function (d) { return isVideo(d); }).length;
   var localInList = list.filter(function (d) { return !isVideo(d) && d.county === state.region; }).length;
   var countyEmpty = COUNTIES.indexOf(state.region) >= 0 && state.cat === "all" && localInList === 0 && state.interest === "all" && !state.q && !state.favOnly && !state.radius;
-  var sortName = (state.cat === "bargain" && state.sort === "recommend") ? "五類收合・類內省最多在前"
-    : isTravel ? "五區收合・" + { recommend: "區內高雄出發在前、便宜在前", heat: "熱度高→低", dist: "距離近→遠", expiry: "區內高雄出發在前、到期日近→遠", price: "價格低→高" }[state.sort]
+  var sortName = (state.cat === "bargain" && state.sort === "newest") ? "五類收合・類內最新在前"
+    : (state.cat === "bargain" && state.sort === "recommend") ? "五類收合・類內省最多在前"
+    : isTravel ? "五區收合・" + { newest: "區內最新在前（同日高雄出發在前）", recommend: "區內高雄出發在前、便宜在前", heat: "熱度高→低", dist: "距離近→遠", expiry: "區內高雄出發在前、到期日近→遠", price: "價格低→高" }[state.sort]
     : (state.cat === "fun" || state.cat === "trend") ? "榜單名次 1→20"
     : onHotSpot ? "榜單名次 1→" + hotBoardN(state.cat, state.hotPeriod, state.region) + "（鎖定讚＋留言）"
-    : { recommend: "推薦排序", heat: "熱度高→低", dist: "距離近→遠", expiry: "到期日近→遠", price: "價格低→高" }[state.sort];
+    : { newest: "最新優先（新到舊）", recommend: "推薦排序", heat: "熱度高→低", dist: "距離近→遠", expiry: "到期日近→遠", price: "價格低→高" }[state.sort];
   document.getElementById("resultBar").innerHTML =
     "<span>顯示 <b>" + shownList.length + "</b>／共 " + list.length + " 則｜" + catName + "｜" + regionName +
     ((state.cat === "fun" || state.cat === "trend") ? "｜" + FUN_PERIODS[state.funPeriod].label + " 1–" + boardN(state.cat, state.funPeriod) + " 名"
@@ -6031,12 +6078,14 @@ LANDMARKS.forEach(function (lm, i) {
 function setSort(mode) {
   state.sort = mode;
   document.getElementById("sortSel").value = mode;
+  document.getElementById("sortNewest").setAttribute("aria-pressed", mode === "newest" ? "true" : "false");
   document.getElementById("sortRecommend").setAttribute("aria-pressed", mode === "recommend" ? "true" : "false");
   document.getElementById("sortExpiry").setAttribute("aria-pressed", mode === "expiry" ? "true" : "false");
   document.getElementById("sortHeat").setAttribute("aria-pressed", mode === "heat" ? "true" : "false");
   document.getElementById("sortPrice").setAttribute("aria-pressed", mode === "price" ? "true" : "false");
   document.getElementById("sortDist").setAttribute("aria-pressed", mode === "dist" ? "true" : "false");
 }
+document.getElementById("sortNewest").addEventListener("click", function () { setSort("newest"); render(); revealResults(); });
 document.getElementById("sortRecommend").addEventListener("click", function () { setSort("recommend"); render(); revealResults(); });
 document.getElementById("sortExpiry").addEventListener("click", function () { setSort("expiry"); render(); revealResults(); });
 document.getElementById("sortSel").addEventListener("change", function () {
@@ -6125,8 +6174,8 @@ function clearLocation() {
   document.getElementById("locClear").hidden = true;
   state.region = "高雄";
   regionSelEl.value = "高雄";
-  setSort("recommend");
-  locStatus.textContent = "已清除位置，地區回到預設「高雄」、回到推薦排序（熱度＋快到期＋高雄優先）。";
+  setSort("newest");
+  locStatus.textContent = "已清除位置，地區回到預設「高雄」、回到最新優先（發布／查核日期新到舊）。";
   render();
 }
 document.getElementById("locClear").addEventListener("click", clearLocation);
